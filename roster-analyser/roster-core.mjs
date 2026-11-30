@@ -931,7 +931,9 @@ function normalizeCellText(text) {
 function crewLeaveCode(text) {
   // These are notes in the crew/name column, not leave on individual days.
   // Crossed-out names and their notes have already been removed.
-  const code = text.match(/\(\s*(AL|ANNUAL\s+LEAVE|SECP?|INJ|SL|SICK|SIF|REL|LSL|LWOP|MAT\s*L|PH)\b/i)?.[1]?.toUpperCase();
+  // SL in the crew column does not make the whole line unavailable.
+  // Actual sick days are still determined from their individual cells.
+  const code = text.match(/\(\s*(AL|ANNUAL\s+LEAVE|SECP?|INJ|SICK|SIF|REL|LSL|LWOP|MAT\s*L|PH)\b/i)?.[1]?.toUpperCase();
   if (/^SEC/.test(code || "")) return "SEC";
   return code || "";
 }
