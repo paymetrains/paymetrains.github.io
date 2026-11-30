@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { parseRoster, toIsoDate } from "../roster-core.mjs";
+import { parseRoster, parseCell, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "../roster-core.mjs";
 import { markStruckText } from "../pdf-reader.mjs";
 import { activeScenarioRows } from "../scenario-model.mjs";
 import { hydrateReferenceMaster } from "../master-store.mjs";
@@ -47,6 +47,12 @@ function crewPage(items) {
   return page;
 }
 function parseCrew(page) { return parseRoster({ fileName: "replacement-crew.pdf", pages: [page] }, "fortnight"); }
+function crewPageWithoutWork(items) {
+  const page = crewPage(items);
+  page.items = page.items.filter(item => item.x < 114 || item.y >= 500);
+  for (let day = 0; day < 14; day++) page.items.push({ str: "OFF", x: 118 + day * 49.92, y: 477, width: 15, height: 6 });
+  return page;
+}
 const crew = (str, y) => ({ str, x: 48, y, width: 50, height: 6 });
 
 for (const thickness of [0.24, 0.36]) for (const note of ["(SecP open)", "(Sec 20/02/2027)", "(AL 05/12/2026)", "(Inj open)"]) {
@@ -66,7 +72,7 @@ for (const thickness of [0.24, 0.36]) for (const note of ["(SecP open)", "(Sec 2
 console.log("PASS both strike-bar widths remove old crew names and their Sec/AL/injury notes without excluding the active replacement");
 
 for (const note of ["AL 05/12/2026", "Sec open", "SecP open", "Sec 20/02/2027", "Inj open", "LSL", "LWOP", "MAT L", "PH"]) {
-  const parsed = parseCrew(crewPage([crew(`Current, Crew (${note})`, 477)]));
+  const parsed = parseCrew(crewPageWithoutWork([crew(`Current, Crew (${note})`, 477)]));
   assert.equal(parsed.rows[0].crewUnavailable, true);
   assert.deepEqual(activeScenarioRows(master, parsed), []);
   assert.throws(() => importLine(master, parsed, 1), /seconded out|name column/);
@@ -74,9 +80,10 @@ for (const note of ["AL 05/12/2026", "Sec open", "SecP open", "Sec 20/02/2027", 
 const absent = crew("Previous, Crew", 477);
 const crossedPage = crewPage([absent]);
 markStruckText(crossedPage.items, strikeOperators([{ ...absent, y: absent.y + 1.2, thickness: 0.36 }]), OPS);
-assert.deepEqual(activeScenarioRows(master, parseCrew(crossedPage)), []);
-assert.deepEqual(activeScenarioRows(master, parseCrew(crewPage([]))), []);
-console.log("PASS unavailable notes on the current name, crossed-out-only names and unnamed lines are excluded");
+assert.equal(activeScenarioRows(master, parseCrew(crossedPage)).length, 1);
+assert.equal(activeScenarioRows(master, parseCrew(crewPage([]))).length, 1);
+assert.equal(activeScenarioRows(master, parseCrew(crewPageWithoutWork([]))).length, 0);
+console.log("PASS crew absence notes exclude lines without actual work; uncrossed jobs retain unnamed or crossed-out-name lines");
 
 for (const note of ["SL", "SL open", "SL 12/12/2026"]) {
   const page = crewPage([crew(`Current, Crew (${note})`, 485)]);
@@ -94,8 +101,30 @@ for (const note of ["SL", "SL open", "SL 12/12/2026"]) {
 }
 const secondedWithSl = parseCrew(crewPage([crew("Current, Crew (SL) (Sec open)", 477)]));
 assert.equal(secondedWithSl.rows[0].seconded, true);
-assert.deepEqual(activeScenarioRows(master, secondedWithSl), []);
-console.log("PASS SL crew notes retain named lines and individual sick days without overriding a separate secondment note");
+assert.equal(activeScenarioRows(master, secondedWithSl).length, 1);
+console.log("PASS SL crew notes retain named lines and individual sick days; actual work overrides a separate secondment note");
+
+for (const note of ["AL", "Sec open", "Inj open", "SL", "LSL", "LWOP", "MAT L", "PH"]) {
+  const parsed = parseCrew(crewPageWithoutWork([crew(`Current, Crew (${note})`, 477)]));
+  parsed.rows[0].cells[8] = parseCell("06:00 - 14:00 RR1", 8);
+  assert.equal(hasActualRosterWork(parsed.rows[0]), true);
+  assert.equal(isAvailableRosterLine(parsed.rows[0]), true);
+  assert.equal(activeScenarioRows(master, parsed).length, 1);
+  assert.equal(importLine(master, parsed, 1).rows[8].status, "work");
+  parsed.rows[0].employeeName = "";
+  assert.equal(activeScenarioRows(master, parsed).length, 1);
+  assert.equal(importLine(master, parsed, 1).rows[8].status, "work");
+  parsed.rows[0].cells[8].crossedOut = true;
+  assert.equal(hasActualRosterWork(parsed.rows[0]), false);
+  assert.equal(activeScenarioRows(master, parsed).length, 0);
+}
+for (const text of ["06:00 - 14:00 5010 (AL)", "06:00 - 14:00 SBY (Sec)", "06:00 - 14:00 5010 (INJ)", "06:00 - 14:00 5010 (SL)", "06:00 - 09:00 5010 (REL)"]) {
+  assert.equal(hasActualRosterWork({ cells: [parseCell(text, 0)] }), false);
+}
+for (const text of ["06:00 - 14:00 SBY", "06:00 - 14:00 Freelance", "06:00 - 14:00 EXG01", "06:00 - 10:00 5010 (REL)"]) {
+  assert.equal(hasActualRosterWork({ cells: [parseCell(text, 0)] }), true);
+}
+console.log("PASS one uncrossed actual job overrides crew absence and missing names; crossed-out and leave-only schedules cannot qualify");
 
 const underlined = crew("Current, Crew (NQ STAR)", 477);
 const underlinePage = crewPage([underlined]);

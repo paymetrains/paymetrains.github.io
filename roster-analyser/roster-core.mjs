@@ -24,6 +24,21 @@ export function rosterShiftMinutes(row) {
 const RELINQUISHMENT_MINUTES = 240;
 const SICK_LEAVE_CODES = ["SL", "SL_REL", "REL", "SIF", "INJ"];
 
+export function hasActualRosterWork(row) {
+  return (row.cells || []).some(cell => {
+    if (cell.status !== "WORK" || cell.crossedOut || !cell.start || !cell.finish) return false;
+    const leave = new Set(cell.leaveCodes || []);
+    if (["AL", "JURY", "SEC", "PH", "LSL", "LWOP"].some(code => leave.has(code))) return false;
+    if (leave.has("REL") || leave.has("SL_REL"))
+      return shiftDurationMinutes(cell.start, cell.finish) >= RELINQUISHMENT_MINUTES;
+    return !SICK_LEAVE_CODES.some(code => leave.has(code));
+  });
+}
+
+export function isAvailableRosterLine(row) {
+  return hasActualRosterWork(row) || Boolean(row.employeeName?.trim() && !row.seconded && !row.crewUnavailable);
+}
+
 function parseRoster(pdf, type) {
   const parsedPages = pdf.pages.map((page) => parseRosterPage(page, type));
   const rows = [];
@@ -347,7 +362,7 @@ function analyseRosters(master, fortnight, selectedRows = fortnight.rows) {
   const currentLines = new Map(fortnight.rows.map(row => [row.line, row]));
 
   for (const fortnightRow of selectedRows) {
-    if (!fortnightRow.line || fortnightRow.seconded || fortnightRow.crewUnavailable) continue;
+    if (!fortnightRow.line || !isAvailableRosterLine(fortnightRow)) continue;
     if (fortnightRow.employeeName) employees.add(fortnightRow.employeeName);
 
     const masterRow = master.lines.get(fortnightRow.line);

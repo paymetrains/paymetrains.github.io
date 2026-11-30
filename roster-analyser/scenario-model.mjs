@@ -1,7 +1,7 @@
 import { importLine, toEngineTable } from "./fortnight-model.mjs";
 import { breakdownEntries } from "./payslip.mjs";
 import { buildRosterJobReference, matchingRosterJob } from "./roster-job-reference.mjs";
-import { normaliseJob, shiftDurationMinutes } from "./roster-core.mjs";
+import { normaliseJob, shiftDurationMinutes, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
 import { scenarioKilometres, kilometreOptions } from "./scenario-kilometres.mjs";
 import { isReviewRoads, hasReviewRoadsReference, isZeroKilometreDuty } from "./diagram-kilometres.mjs";
 import { scenarioRules, canClaimDefunct, swapClassification } from "./scenario-rules.mjs";
@@ -21,7 +21,8 @@ function wobodSourcesFor(row, index, master, defunct, rules) {
 
 export function activeScenarioRows(master, current) {
   return current.rows.filter(row => {
-    if (!row.employeeName.trim() || row.seconded || row.crewUnavailable) return false;
+    if (!isAvailableRosterLine(row)) return false;
+    if (hasActualRosterWork(row)) return true;
     if (!master.lines.has(row.line)) return true;
     const rows = importLine(master, current, row.line).rows;
     const seconded = rows.some(item => item.status === "seconded");

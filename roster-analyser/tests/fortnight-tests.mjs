@@ -216,12 +216,13 @@ test("catalogue matches depot, role and the whole effective range; ambiguous ver
     /More than one/,
   );
 });
-test("only a named employee can be imported; unknown codes must be resolved", () => {
+test("uncrossed actual jobs allow unnamed lines; unknown codes must be resolved", () => {
+  assert.equal(importLine(master, { ...current, rows: [{ ...row, employeeName: "" }] }, 10).rows.length, 14);
   assert.throws(
     () =>
       importLine(
         master,
-        { ...current, rows: [{ ...row, employeeName: "" }] },
+        { ...current, rows: [{ ...row, employeeName: "", cells: Array.from({ length: 14 }, (_, i) => parseCell("OFF", i)) }] },
         10,
       ),
     /named/,
@@ -482,7 +483,7 @@ test("confirmed roster codes preserve days off, split relinquishment, and price 
   assert.deepEqual(payObj[6].lines, [{ label: "Jury duty", minutes: 480, rate: 50 }]);
   assert.deepEqual(payObj[7].lines, [{ label: "Seconded duty", minutes: 480, rate: 50 }]);
   line.seconded = true;
-  assert.throws(() => importLine(master, modified, 10), /seconded out/);
+  assert.equal(importLine(master, modified, 10).rows[4].status, "work");
 });
 
 test("custom timed duties use their own times while known diagrams keep their planned times", () => {

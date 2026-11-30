@@ -22,7 +22,7 @@
     </header>
     <main id="main">
       <h1>Defunct master roster scenario</h1>
-      <p class="intro">Compare every named line against the existing and defunct master rosters.</p>
+      <p class="intro">Compare eligible roster lines against the current and defunct master rosters. Any line with an uncrossed actual job is included.</p>
       <form id="scenario-form">
         <div class="field-pair">
           <label>Depot<select id="scenario-depot" required><option value="auburn">Auburn Stabling Yard</option></select></label>
@@ -99,7 +99,7 @@
         </div>
         <p id="scenario-export-scope" class="hint"></p>
         <p id="scenario-export-status" class="hint" role="status"></p>
-        <p class="hint">Timesheet summary exports use the timesheet columns. Other Excel exports use the roster layout, with a tab for each selected week. Lines without diagram or SBY shifts keep their line number with blank results.</p>
+        <p class="hint">Timesheet summary exports use the timesheet columns. Other Excel exports use the roster layout, with a tab for each selected week. Lines without uncrossed actual jobs keep their line number with blank results.</p>
         <p class="hint">PDF and CSV include the filtered lines and selected dates. Timesheet PDF downloads use A4 landscape, with all 14 days together in full-fortnight view. Roster comparison PDFs use the print dialog, with two weekly sections per line.</p>
       </section>
     </main>
