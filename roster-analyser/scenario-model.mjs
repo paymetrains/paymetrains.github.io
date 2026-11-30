@@ -1,5 +1,5 @@
 import { importLine, toEngineTable } from "./fortnight-model.mjs";
-import { breakdownEntries } from "./payslip.mjs";
+import { breakdownEntries, buildPayslip } from "./payslip.mjs";
 import { buildRosterJobReference, matchingRosterJob } from "./roster-job-reference.mjs";
 import { normaliseJob, shiftDurationMinutes, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
 import { scenarioKilometres, kilometreOptions } from "./scenario-kilometres.mjs";
@@ -347,6 +347,6 @@ export function calculateScenarioLine({ engine, master, defunct, current, line, 
     line: Number(line), defunctLine, employeeName: imported.employeeName, rosterType: imported.rosterType,
     baseline: baseline.result.grossPay, maximum: maximum.result.grossPay, difference,
     adjustmentDifference: (cents(difference) - dailyDifference) / 100,
-    dates, notes, rules,
+    dates, notes, rules, payslip: buildPayslip(maximum.result, rows),
   };
 }

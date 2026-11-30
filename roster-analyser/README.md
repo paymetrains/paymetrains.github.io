@@ -104,3 +104,9 @@ The `cells` array uses the parser's full cell objects with `dayIndex`, `rawText`
 - Imports tick WOBOD when work appears on a master booked-off day without a work-swap marker. The checkbox can be edited during the fortnight review. WOBOD adds 50% to standalone overtime in the same fortnight's gross estimate, including when the fortnight contains sick leave.
 - Times use native device time inputs, stored internally as HHMM. Overnight durations update automatically. Total worked must match start/finish, as required by the existing engine.
 - Session edits survive navigation within the flow, including import failure followed by manual entry, but are deliberately not persisted across refreshes.
+
+## Payslip earnings comparison
+
+Both calculators provide "Compare your payslip" after calculating. In the defunct scenario, select the calculated line first. The parser uses the text-based payroll earnings table bounded by Earnings Detail and Total Gross Earnings. It retains only earning codes/descriptions, claim dates, decimal units, rates, amounts and the gross earnings total. Deductions, tax, identity, bank details, YTD fields, full PDF text and the filename are discarded. The file input is cleared immediately; PDF.js workers are destroyed after reading. No PDF or imported earnings are uploaded, written to browser storage or automatically added to downloads. Extracted earnings stay in page memory until cleared or refreshed.
+
+Comparison groups known payroll codes and calculator labels by claim type/date, with ordinary hours and ADO adjustments collated for the fortnight. Unknown pay items remain unmatched. It shows paid and calculated units/rates/amounts and calculator-minus-payslip differences. Extraction must reconcile to the gross total; out-of-period entries and incomplete extraction are flagged as unverified rather than asserted as missing pay. Scanned/image-only or unrecognised payroll formats require a readable original PDF.

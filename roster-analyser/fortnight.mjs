@@ -2,6 +2,7 @@ import { readPdf } from "./pdf-reader.mjs";
 import { editedJobReference, normaliseJob, parseRoster, rosterTimeClaim, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
 import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { breakdownEntries, buildPayslip } from "./payslip.mjs?v=20261120-2";
+import { mountPayslipComparison } from "./payslip-comparison-ui.mjs";
 import {
   blankFortnight,
   importLine,
@@ -49,6 +50,8 @@ const state = {
 };
 const money = (value) =>
   Number(value).toLocaleString("en-AU", { style: "currency", currency: "AUD" });
+const payslipComparison = mountPayslipComparison($("payslip-comparison"), () => state.result
+  ? [{ id: "current", label: "Current fortnight", payslip: buildPayslip(state.result, state.rows) }] : []);
 const niceDate = (iso, options = { day: "numeric", month: "short" }) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-AU", options);
 const depotId = () =>
@@ -753,6 +756,7 @@ function calculate() {
       `${$("review-person").textContent} · ${niceDate(state.rows[0].date)}–${niceDate(state.rows[13].date)} · ${money(table.payrate)}/hour`;
     renderBreakdown(result.breakdown);
     renderPayslip(buildPayslip(result, state.rows));
+    payslipComparison.refresh();
     go("result");
   } catch (error) {
     notice(error.message, true);

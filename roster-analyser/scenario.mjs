@@ -10,6 +10,7 @@ import { scenarioWorkbook } from "./scenario-xlsx.mjs";
 import { timesheetEntries } from "./scenario-timesheet.mjs";
 import { kilometreClaimText } from "./scenario-kilometres.mjs";
 import { timesheetPdf } from "./scenario-pdf.mjs";
+import { mountPayslipComparison } from "./payslip-comparison-ui.mjs";
 
 const $ = id => document.getElementById(id);
 const money = value => Number(value).toLocaleString("en-AU", { style: "currency", currency: "AUD" });
@@ -27,6 +28,8 @@ let defunctCatalogue;
 let calculationContext = null;
 let kilometresByLine = {};
 let swapTypesByLine = {};
+const payslipComparison = mountPayslipComparison($("scenario-payslip-comparison"), () => (report?.lines || [])
+  .filter(line => !line.error && line.payslip).map(line => ({ id: String(line.line), label: `Line ${line.line}`, payslip: line.payslip })));
 
 function updateLineComparison() {
   const enabled = $("scenario-cross-line").checked;
@@ -297,6 +300,7 @@ function periodLabel() {
 
 function renderLines() {
   if (!report) return;
+  payslipComparison.refresh();
   const dates = visibleDates(report.dates);
   $("scenario-period-dates").textContent = `${periodLabel()} · ${dateLabel(dates[0])}–${dateLabel(dates.at(-1))}`;
   const lines = filteredLines();
