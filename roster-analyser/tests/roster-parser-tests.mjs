@@ -65,7 +65,7 @@ for (const thickness of [0.24, 0.36]) for (const note of ["(SecP open)", "(Sec 2
 }
 console.log("PASS both strike-bar widths remove old crew names and their Sec/AL/injury notes without excluding the active replacement");
 
-for (const note of ["AL 05/12/2026", "Sec open", "SecP open", "Sec 20/02/2027", "Inj open", "SL", "LSL", "LWOP", "MAT L", "PH"]) {
+for (const note of ["AL 05/12/2026", "Sec open", "SecP open", "Sec 20/02/2027", "Inj open", "LSL", "LWOP", "MAT L", "PH"]) {
   const parsed = parseCrew(crewPage([crew(`Current, Crew (${note})`, 477)]));
   assert.equal(parsed.rows[0].crewUnavailable, true);
   assert.deepEqual(activeScenarioRows(master, parsed), []);
@@ -77,6 +77,25 @@ markStruckText(crossedPage.items, strikeOperators([{ ...absent, y: absent.y + 1.
 assert.deepEqual(activeScenarioRows(master, parseCrew(crossedPage)), []);
 assert.deepEqual(activeScenarioRows(master, parseCrew(crewPage([]))), []);
 console.log("PASS unavailable notes on the current name, crossed-out-only names and unnamed lines are excluded");
+
+for (const note of ["SL", "SL open", "SL 12/12/2026"]) {
+  const page = crewPage([crew(`Current, Crew (${note})`, 485)]);
+  // One sick day and other worked days must retain the crew line.
+  page.items = page.items.filter(item => !(item.x > 114 && item.x < 164 && item.y < 500));
+  page.items.push({ str: "(SL)", x: 118, y: 477, width: 15, height: 6 });
+  const parsed = parseCrew(page);
+  assert.equal(parsed.rows[0].employeeName, "Current, Crew");
+  assert.equal(parsed.rows[0].crewUnavailable, false);
+  assert.equal(parsed.rows[0].seconded, false);
+  assert.equal(activeScenarioRows(master, parsed).length, 1);
+  const imported = importLine(master, parsed, 1);
+  assert.equal(imported.rows[0].status, "sick");
+  assert.equal(imported.rows[1].status, "work");
+}
+const secondedWithSl = parseCrew(crewPage([crew("Current, Crew (SL) (Sec open)", 477)]));
+assert.equal(secondedWithSl.rows[0].seconded, true);
+assert.deepEqual(activeScenarioRows(master, secondedWithSl), []);
+console.log("PASS SL crew notes retain named lines and individual sick days without overriding a separate secondment note");
 
 const underlined = crew("Current, Crew (NQ STAR)", 477);
 const underlinePage = crewPage([underlined]);
