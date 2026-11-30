@@ -1,5 +1,5 @@
 import { readPdf } from "./pdf-reader.mjs";
-import { editedJobReference, normaliseJob, parseRoster, rosterTimeClaim, toIsoDate } from "./roster-core.mjs";
+import { editedJobReference, normaliseJob, parseRoster, rosterTimeClaim, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
 import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { breakdownEntries, buildPayslip } from "./payslip.mjs?v=20261120-2";
 import {
@@ -218,15 +218,14 @@ function renderEmployees() {
   const selected = $("manual-line").value;
   const rows = (state.current?.rows || []).filter(
     (row) =>
-      row.employeeName.trim() &&
-      !row.seconded && !row.crewUnavailable,
+      isAvailableRosterLine(row),
   );
   $("manual-line").innerHTML =
     '<option value="">Select your line</option>' +
     rows
       .map(
         (row) =>
-          `<option value="${row.line}">${escape(`Line ${row.line} · ${row.employeeName}`)}</option>`,
+          `<option value="${row.line}">${escape(`Line ${row.line}${row.employeeName ? ` · ${row.employeeName}` : ""}`)}</option>`,
       )
       .join("");
   if (rows.some((row) => String(row.line) === selected))
@@ -256,8 +255,8 @@ async function readCurrent() {
       header
         .match(/Depot:\s*(.*?)(?:\s+Layer:|\s+Fortnight ending)/i)?.[1]
         ?.trim() || "";
-    const named = parsed.rows.filter((row) => row.employeeName.trim());
-    const unavailable = named.filter((row) => row.seconded || row.crewUnavailable).length;
+    const named = parsed.rows.filter((row) => row.employeeName.trim() || hasActualRosterWork(row));
+    const unavailable = named.filter((row) => !isAvailableRosterLine(row)).length;
     if (named.length === unavailable)
       throw new Error(
         "No named employee lines were found. Try another PDF or enter manually.",

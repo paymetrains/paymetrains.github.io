@@ -1,5 +1,5 @@
 import { readPdf } from "./pdf-reader.mjs";
-import { parseRoster, toIsoDate, buildJobDictionary, shiftDurationMinutes } from "./roster-core.mjs";
+import { parseRoster, toIsoDate, buildJobDictionary, shiftDurationMinutes, hasActualRosterWork } from "./roster-core.mjs";
 import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { calculateScenarioLine, activeScenarioRows } from "./scenario-model.mjs";
 import { scenarioRules, scenarioRulesText } from "./scenario-rules.mjs";
@@ -286,7 +286,7 @@ function filteredLines() {
 function spreadsheetLines() {
   const query = $("scenario-filter").value.toLowerCase().replace(/^line\s*/, "").trim();
   const results = new Map(report.lines.map(line => [line.line, line]));
-  return (report.rosterLines || report.lines.map(line => ({ line: line.line, hasNormalJobs: line.dates?.some(day => day.status === "work" && /^(?:\d+|SBY|FREELANCE)$/i.test(day.worked.job)) })))
+  return (report.rosterLines || report.lines.map(line => ({ line: line.line, hasNormalJobs: line.dates?.some(day => day.status === "work" && day.worked.start && day.worked.finish) })))
     .filter(line => String(line.line).includes(query))
     .map(line => !line.hasNormalJobs || !results.has(line.line) ? { line: line.line, blank: true } : results.get(line.line));
 }
@@ -363,13 +363,13 @@ $("scenario-form").onsubmit = async event => {
     calculationContext = { engine: window.PayEngine, master, defunct, current, role, rate, alignment, weekdayOvertimeAfterFourth, rules, defunctLine };
     const active = activeScenarioRows(master, current);
     const named = crossLine ? active.filter(row => row.line === currentLine) : active;
-    if (crossLine && !named.length) throw new Error(`Current line ${currentLine} is missing or has no active crew member in this roster.`);
+    if (crossLine && !named.length) throw new Error(`Current line ${currentLine} is missing or has no eligible work or crew entry in this roster.`);
     if (crossLine && !defunct.lines.has(defunctLine)) throw new Error(`Defunct line ${defunctLine} is missing from the selected defunct master.`);
-    if (!named.length) throw new Error("No named, active crew lines were found in this roster.");
+    if (!named.length) throw new Error("No eligible work or crew lines were found in this roster.");
     report = { generatedAt: new Date().toISOString(), depot, role, rate, alignment, weekdayOvertimeAfterFourth, rules, lineComparison: crossLine ? { currentLine, defunctLine } : null,
       current: raw.fileName, existingMaster: master.fileName || "Bundled existing master", defunctMaster: defunct.fileName || "Bundled defunct master", diagramCoverage: defunct.diagramCoverage || null, kilometreAssumption: role === "driver" ? "editable-rostered-and-actual-kilometres" : null,
-      dates: current.dates.map(toIsoDate), skippedInactive: crossLine ? 0 : current.rows.filter(row => row.employeeName.trim()).length - named.length,
-      rosterLines: current.rows.filter(row => !crossLine || row.line === currentLine).map(row => ({ line: row.line, hasNormalJobs: row.cells.some(cell => cell.status === "WORK" && /^(?:\d+|SBY|FREELANCE)$/i.test(cell.jobNumber)) })).sort((a, b) => a.line - b.line), lines: [] };
+      dates: current.dates.map(toIsoDate), skippedInactive: crossLine ? 0 : current.rows.filter(row => row.employeeName.trim() || hasActualRosterWork(row)).length - named.length,
+      rosterLines: current.rows.filter(row => !crossLine || row.line === currentLine).map(row => ({ line: row.line, hasNormalJobs: hasActualRosterWork(row) })).sort((a, b) => a.line - b.line), lines: [] };
     for (const [index, row] of named.entries()) {
       $("scenario-status").textContent = `Calculating line ${row.line} · ${index + 1} of ${named.length}…`;
       await new Promise(resolve => setTimeout(resolve, 0));
