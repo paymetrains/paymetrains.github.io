@@ -1,5 +1,6 @@
+import { defaultNormalReference, normalEditedJobReference, diagramOpportunities } from "./normal-comparison.mjs";
 import { readPdf } from "./pdf-reader.mjs";
-import { editedJobReference, normaliseJob, parseRoster, rosterTimeClaim, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
+import { normaliseJob, parseRoster, rosterTimeClaim, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
 import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { breakdownEntries, buildPayslip } from "./payslip.mjs?v=20261120-2";
 import { mountPayslipComparison } from "./payslip-comparison-ui.mjs";
@@ -408,7 +409,7 @@ async function startReview() {
     data = importLine(master, state.current, $("manual-line").value);
     data.masterSource = master.source === "bundled" ? "bundled" : null;
   }
-  data.rows = data.rows.map(withAutomaticTimeClaim);
+  data.rows = data.rows.map(row => withAutomaticTimeClaim(defaultNormalReference(master, row)));
   Object.assign(state, data, {
     masterForReview: master,
     selectionKey: key,
@@ -439,6 +440,7 @@ function renderReview() {
       "aria-pressed",
       String(Number(button.dataset.week) === state.week),
     );
+  const opportunities = currentDiagramOpportunities();
   const start = state.week * 7;
   $("week-dates").textContent =
     `${niceDate(state.rows[start].date)}–${niceDate(state.rows[start + 6].date)}`;
@@ -470,6 +472,7 @@ function renderReview() {
       <span class="shift-date"><strong>${niceDate(row.date, { weekday: "short" })}</strong>${niceDate(row.date)}</span>
       <span><span class="shift-time">${escape(title)}</span><span class="shift-job">${escape(shiftDetails.filter(Boolean).join(" · "))}</span>${original}${!row.reviewed ? '<span class="shift-attention">Needs review</span>' : ""}</span>
       <span class="edit-label">${active ? "Editing" : "Edit"}</span></button>
+      ${opportunityMarkup(opportunities.find(item => item.dayIndex === row.dayIndex))}
       <div id="editor-${row.dayIndex}" ${active ? "" : "hidden"}>${active ? editorMarkup(row) : ""}</div></article>`;
     })
     .join("");
@@ -479,6 +482,22 @@ function renderReview() {
     ? `${pending} shift${pending === 1 ? "" : "s"} need review. Save each after checking.`
     : `${state.rows.filter((row) => row.status === "work").length} worked shifts · All entries ready for review`;
   if (state.editor !== null) wireEditor();
+}
+function currentDiagramOpportunities() {
+  return diagramOpportunities(state.masterForReview, state.rows, $("pay-rate").value,
+    $("roster-type").value, {
+      role: state.role, guaranteeEligible: $("pay-guarantee").checked,
+      holidayBalance: $("pay-holiday-balance").value, otherPayment: $("pay-other").value,
+    }, window.PayEngine);
+}
+function opportunityMarkup(item, showDate = false) {
+  if (!item) return "";
+  const reference = `${displayClock(item.reference.start)}–${displayClock(item.reference.finish)}`;
+  const claim = item.claim ? `${item.claim.label}: ${item.claim.minutes} min. ` : "";
+  return `<details class="diagram-opportunity"><summary><span class="diagram-alert" aria-hidden="true">!</span>
+    ${showDate ? `${escape(niceDate(item.date))} · ` : ""}Diagram could pay ${money(item.extra)} more</summary>
+    <p>Selected rostered times: ${escape(displayClock(item.selectedStart))}–${escape(displayClock(item.selectedFinish))}.<br>Diagram: Job ${escape(item.jobNumber)} · ${escape(reference)}. ${escape(claim)}Using these diagram times could increase this fortnight’s gross by ${money(item.extra)}.</p>
+    <p>This alternative is not included in your estimate. To use it, edit the shift’s rostered times. Kilometre inputs stay unchanged. Each day is compared separately; the amounts may not add together because of the fortnight guarantee.</p></details>`;
 }
 function formatSwapShift(shift) {
   if (!shift || shift.status === "BLANK") return "no roster entry";
@@ -617,7 +636,7 @@ function wireEditor() {
     form.elements[name].addEventListener("input", updateFields);
   form.elements.jobNumber.addEventListener("change", () => {
     if (form.elements.status.value !== "work" || saved.timedRelinquishment) return;
-    const ref = jobChanged() ? editedJobReference(state.masterForReview, saved, form.elements.jobNumber.value.trim()) :
+    const ref = jobChanged() ? normalEditedJobReference(state.masterForReview, saved, form.elements.jobNumber.value.trim()) :
       { start: saved.rosteredStart, finish: saved.rosteredFinish, rosteredKm: saved.rosteredKm };
     form.elements.rosteredStart.value = displayClock(ref?.start);
     form.elements.rosteredFinish.value = displayClock(ref?.finish);
@@ -644,7 +663,7 @@ function wireEditor() {
     for (const key of ["status", "jobNumber"])
       row[key] = form.elements[key].value.trim();
     if (row.status === "work" && jobChanged() && !row.timedRelinquishment) {
-      const ref = editedJobReference(state.masterForReview, saved, row.jobNumber);
+      const ref = normalEditedJobReference(state.masterForReview, saved, row.jobNumber);
       row.rosteredKm = ref?.rosteredKm;
       row.originalStart = ref?.start || "";
       row.originalFinish = ref?.finish || "";
@@ -754,6 +773,7 @@ function calculate() {
     $("gross-pay").textContent = money(result.grossPay);
     $("result-context").textContent =
       `${$("review-person").textContent} · ${niceDate(state.rows[0].date)}–${niceDate(state.rows[13].date)} · ${money(table.payrate)}/hour`;
+    $("diagram-opportunities").innerHTML = currentDiagramOpportunities().map(item => opportunityMarkup(item, true)).join("");
     renderBreakdown(result.breakdown);
     renderPayslip(buildPayslip(result, state.rows));
     payslipComparison.refresh();

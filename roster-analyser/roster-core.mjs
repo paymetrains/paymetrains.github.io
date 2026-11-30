@@ -569,6 +569,15 @@ function assignedSwapPartner(line, job, partners) {
   return matches.length === 1 ? matches[0] : null;
 }
 
+// Resolve the worked job independently of the employee's line assignment.
+export function workedJobReference(master, row) {
+  if (!master || !row.jobNumber) return null;
+  const jobNumber = normaliseJob(row.jobNumber);
+  const baseline = getBaseline({ jobNumber, status: "WORK", swapLines: [] }, {},
+    master.jobDictionary?.jobs[jobNumber], [], master.diagramData, row.dayIndex, true);
+  return baseline.start && baseline.finish ? baseline : null;
+}
+
 export function editedJobReference(master, row, job) {
   if (!master || !job) return null;
   const cell = { jobNumber: normaliseJob(job), swapLines: row.swapLines, status: "WORK" };
