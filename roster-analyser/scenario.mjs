@@ -313,7 +313,7 @@ function renderLines() {
   $("scenario-lines").innerHTML = lines.map(line => {
     if (line.error) return `<details class="scenario-line"><summary><span>Line ${line.line}</span><strong>Check entry</strong></summary><p class="scenario-note">${escape(line.error)}</p></details>`;
     return `<details class="scenario-line" data-line="${line.line}" ${openLines.has(line.line) ? "open" : ""}>
-      <summary><span>Line ${line.line}${line.defunctLine !== line.line ? `<small>Against defunct line ${line.defunctLine}</small>` : ""}</span><span><strong class="scenario-extra">${money(line.difference)} extra</strong><small>Scenario gross ${money(line.maximum)}</small></span></summary>
+      <summary><span>Line ${line.line}${line.defunctLine !== line.line ? `<small>Against defunct line ${line.defunctLine}</small>` : ""}</span><span class="scenario-summary-values"><span class="scenario-summary-value"><span>Estimated gross</span><strong>${money(line.maximum)}</strong></span><span class="scenario-summary-value"><span>Extra / fortnight</span><strong class="scenario-extra">${money(line.difference)}</strong></span><small>Before tax · full fortnight</small></span></summary>
       <div class="scenario-line-detail"></div>
     </details>`;
   }).join("");

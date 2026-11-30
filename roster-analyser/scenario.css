@@ -16,6 +16,14 @@ main > h1, main > .intro, #scenario-form, #scenario-status { max-width: 600px; m
 .scenario-line > summary strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scenario-line > summary small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
 .scenario-line > summary .scenario-extra { color: var(--green); }
+.scenario-summary-values { display: grid; gap: 6px; min-width: 220px; }
+.scenario-summary-value { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.scenario-summary-value > span { color: var(--muted); font-size: 0.85rem; }
+.scenario-summary-values > small { text-align: right; }
+@media (max-width: 380px) {
+  .scenario-line > summary { flex-wrap: wrap; }
+  .scenario-summary-values { width: 100%; min-width: 0; }
+}
 .scenario-line[open] { padding-bottom: 20px; }
 .scenario-day { padding: 16px 0; border-top: 1px solid var(--line); }
 .scenario-day h4 { margin: 0 0 8px; font-size: 0.95rem; }
