@@ -555,3 +555,26 @@ input[type="time"] {
     transition: background-color 0.15s ease;
   }
 }
+
+.diagram-opportunity {
+  margin: 8px 12px 12px;
+  font-size: .875rem;
+}
+.diagram-opportunity > summary {
+  color: var(--error);
+  cursor: pointer;
+  padding: 8px 0;
+}
+.diagram-opportunity p { color: var(--muted); line-height: 1.5; }
+.diagram-alert {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.diagram-opportunity > summary:focus-visible { outline: 2px solid var(--error); outline-offset: 3px; }
