@@ -67,5 +67,13 @@ export function mountPayslipComparison(root, getCalculations) {
     } finally { if (currentGeneration === generation) render(); }
   });
   refresh();
-  return { refresh };
+  return { refresh, select(id) {
+    refresh();
+    if (!getCalculations().some(option => option.id === String(id))) return;
+    choice.value = String(id);
+    render();
+    root.querySelector("details").open = true;
+    root.scrollIntoView({ block: "start" });
+    fileInput.focus({ preventScroll: true });
+  } };
 }
