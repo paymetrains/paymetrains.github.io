@@ -11,6 +11,7 @@ import { timesheetEntries } from "./scenario-timesheet.mjs";
 import { kilometreClaimText } from "./scenario-kilometres.mjs";
 import { timesheetPdf } from "./scenario-pdf.mjs";
 import { mountPayslipComparison } from "./payslip-comparison-ui.mjs";
+import { payslipMarkup } from "./payslip-view.mjs";
 
 const $ = id => document.getElementById(id);
 const money = value => Number(value).toLocaleString("en-AU", { style: "currency", currency: "AUD" });
@@ -275,6 +276,10 @@ function renderLineDetail(element) {
   if (!element.open || target.childElementCount) return;
   const line = report.lines.find(item => item.line === Number(element.dataset.line));
   target.innerHTML = line.notes.map(note => `<p class="scenario-note">${escape(note)}</p>`).join("") +
+    `<details class="scenario-payslip shift-options"><summary>Payslip version · full fortnight</summary>
+      <p class="hint">Estimated scenario pay before tax, including the selected claims and fortnight adjustments. Ordinary hours are collated at the bottom.</p>
+      ${payslipMarkup(line.payslip, `Line ${line.line} scenario payslip`)}
+      <button type="button" class="secondary" data-compare-payslip="${line.line}">Compare this line’s payslip</button></details>` +
     (resultView === "roster" ? rosterMarkup(line) : resultView === "timesheet" ? timesheetMarkup(line) : `<div class="scenario-day-list">${visibleDates(line.dates).map(dayMarkup).join("")}</div>`) +
     (resultPeriod !== "full" ? `<p class="scenario-pay-total">Week ${resultPeriod === "week1" ? "1" : "2"} daily extra ${money(visibleDates(line.dates).reduce((sum, day) => sum + day.difference, 0))}</p>` : "") +
     `<p class="scenario-pay-total">Fortnight daily extra ${money(line.dates.reduce((sum, day) => sum + day.difference, 0))} · Fortnight adjustment difference ${money(line.adjustmentDifference)} · Fortnight total extra ${money(line.difference)}</p>` +
@@ -285,6 +290,11 @@ function filteredLines() {
   const query = $("scenario-filter").value.toLowerCase().replace(/^line\s*/, "").trim();
   return report.lines.filter(line => String(line.line).includes(query));
 }
+
+$("scenario-lines").addEventListener("click", event => {
+  const button = event.target.closest("[data-compare-payslip]");
+  if (button) payslipComparison.select(button.dataset.comparePayslip);
+});
 
 function spreadsheetLines() {
   const query = $("scenario-filter").value.toLowerCase().replace(/^line\s*/, "").trim();

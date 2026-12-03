@@ -1,3 +1,4 @@
+import { payslipMarkup } from "./payslip-view.mjs";
 import { defaultNormalReference, normalEditedJobReference, diagramOpportunities } from "./normal-comparison.mjs";
 import { readPdf } from "./pdf-reader.mjs";
 import { normaliseJob, parseRoster, rosterTimeClaim, toIsoDate, hasActualRosterWork, isAvailableRosterLine } from "./roster-core.mjs";
@@ -801,21 +802,9 @@ function renderBreakdown(breakdown) {
   $("breakdown").innerHTML = items.join("");
 }
 function renderPayslip(payslip) {
-  const hours = value => Number(value).toLocaleString("en-AU", { maximumFractionDigits: 2 });
-  const entry = (item, date = "", className = "") => `<tr${className ? ` class="${className}"` : ""}>
-    <th scope="row">${escape(item.label)}</th><td>${escape(date || "—")}</td>
-    <td>${item.hours == null ? "—" : hours(item.hours)}</td>
-    <td>${item.rate == null ? "—" : money(item.rate)}</td>
-    <td>${item.amount == null ? "—" : money(item.amount)}</td></tr>`;
-  $("payslip").innerHTML = `<div class="payslip-scroll" tabindex="0" role="region" aria-label="Payslip, scroll horizontally to see all columns">
-    <table class="payslip-table" aria-label="Fortnight payslip summary">
-      <thead><tr><th scope="col">Claim</th><th scope="col">Date</th><th scope="col">Units</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
-      <tbody>${payslip.days.map(day => day.claims.map(item => entry(item, day.date.split("-").reverse().join("/"))).join("")).join("")}
-        ${payslip.adjustments.map(item => entry(item)).join("")}
-        ${entry({ label: "Ordinary hours", ...payslip.normalWorking }, "", "payslip-ordinary")}</tbody>
-      <tfoot>${entry({ label: "Gross pay before tax", hours: null, rate: null, amount: payslip.grossPay })}</tfoot>
-    </table></div>`;
+  $("payslip").innerHTML = payslipMarkup(payslip);
 }
+
 function downloadResult() {
   if (!state.result) return;
   const document = {
