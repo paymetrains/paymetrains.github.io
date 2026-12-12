@@ -4,3 +4,8 @@ outputs/
 .playwright-cli/
 .codex-attachments/
 node_modules/
+# Private roster inputs and generated source documents stay local.
+**/ocr-work/
+**/converted-rosters/
+**/output/
+**/outputs/
