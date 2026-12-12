@@ -31,6 +31,7 @@
         <label>Pay grade<select id="scenario-grade"></select></label>
         <label id="scenario-custom-rate" hidden>Hourly rate ($)<input id="scenario-rate" type="number" min="0.01" step="any" required></label>
         <label>Fortnight roster PDF<input id="scenario-current" type="file" accept=".pdf,application/pdf" required></label>
+        <label>Defunct master roster PDF<input id="scenario-defunct" type="file" accept=".pdf,application/pdf" required></label>
         <p id="scenario-master-info" class="hint">Checking included masters and diagrams…</p>
         <details class="shift-options">
           <summary>Comparison settings</summary>
@@ -50,7 +51,8 @@
           <label class="check-label"><input id="scenario-allow-swapped-wobod" type="checkbox" checked>Preserve WOBOD on work-for-work swaps</label>
           <p class="hint">Keep WOBOD on qualifying current or defunct OFF/ADO days only when swapping work for work. Swaps that move days off do not qualify. Check or correct the swap type inside each result line. Defunct time and kilometre claims remain separate.</p>
           <label>Replace existing master for this run<input id="scenario-existing" type="file" accept=".pdf,application/pdf"></label>
-          <label>Replace defunct master for this run<input id="scenario-defunct" type="file" accept=".pdf,application/pdf"></label>
+          <label>Defunct diagrams JSON (optional)<input id="scenario-diagrams" type="file" accept=".json,application/json"></label>
+          <p class="hint">Use a local transcription, including the existing photo-diagram JSON. No diagrams or uploads are stored on the site.</p>
           <label>Time comparisons<select id="scenario-alignment">
             <option value="same-date">Use the same roster date for both shifts</option>
             <option value="exclude-large">Exclude time credits for starts over 12 hours apart</option>

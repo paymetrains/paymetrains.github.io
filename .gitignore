@@ -9,3 +9,7 @@ node_modules/
 **/converted-rosters/
 **/output/
 **/outputs/
+
+# Removed public reference downloads must stay local.
+roster-analyser/data/scenarios/
+archive/defunct-reference-before-import/

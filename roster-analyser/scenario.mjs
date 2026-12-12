@@ -1,5 +1,6 @@
+import { readMaster, withLocalDiagrams } from "./master-input.mjs";
 import { readPdf } from "./pdf-reader.mjs";
-import { parseRoster, toIsoDate, buildJobDictionary, shiftDurationMinutes, hasActualRosterWork } from "./roster-core.mjs";
+import { parseRoster, toIsoDate, shiftDurationMinutes, hasActualRosterWork } from "./roster-core.mjs";
 import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { calculateScenarioLine, activeScenarioRows } from "./scenario-model.mjs";
 import { scenarioRules, scenarioRulesText } from "./scenario-rules.mjs";
@@ -25,7 +26,6 @@ let referenceVersion = 0;
 let referenceDownloadUrl;
 let resultView = "roster";
 let resultPeriod = "full";
-let defunctCatalogue;
 let calculationContext = null;
 let kilometresByLine = {};
 let swapTypesByLine = {};
@@ -42,6 +42,7 @@ $("scenario-cross-line").addEventListener("change", updateLineComparison);
 updateLineComparison();
 
 function kilometreCoverage(coverage = {}) {
+  if (coverage.status === "local-upload") return `${coverage.diagramTimes || 0} locally supplied diagram records. Missing distances remain unknown.`;
   return coverage.numericKilometresComplete
     ? `All ${coverage.numericJobs} numbered defunct jobs have kilometre data. Generic standby times use the master line.`
     : `${coverage.kilometreEntries || 0} defunct kilometre records available; coverage is ${coverage.status || "unknown"}.`;
@@ -62,19 +63,11 @@ function updateSelection() {
   updateGrades(role);
   $("scenario-grade").value = role === "guard" ? "Guard Thereafter" : "Driver Thereafter";
   $("scenario-grade").dispatchEvent(new Event("change"));
-  const selected = defunctCatalogue?.masters.find(item => item.depot === $("scenario-depot").value && item.role === role);
-  $("scenario-master-info").textContent = selected
-    ? `Current and defunct masters are included. ${role === "driver" ? `${kilometreCoverage(selected.diagramCoverage)} Rostered and actual kilometres default to the current job diagram and can be edited.` : ""}`
-    : "The current master is included. Upload this depot's defunct master in Comparison settings.";
+  $("scenario-master-info").textContent = "Upload your defunct master for this run. Files are read locally and are not saved or uploaded. Driver distances can be entered in the results.";
   $("scenario-existing").value = "";
   $("scenario-defunct").value = "";
+  $("scenario-diagrams").value = "";
   previewReference();
-}
-
-async function bundledDefunct(depot, role) {
-  const entry = defunctCatalogue?.masters.find(item => item.depot === depot && item.role === role);
-  if (!entry || !/^[a-z-]+-(?:driver|guard)-defunct\.json$/.test(entry.path)) return null;
-  return hydrateReferenceMaster(await json(`./data/scenarios/${entry.path}`));
 }
 
 async function previewReference() {
@@ -87,7 +80,8 @@ async function previewReference() {
     const file = $("scenario-defunct").files[0];
     let master;
     if (file) master = await uploadedMaster(file);
-    else master = await bundledDefunct($("scenario-depot").value, $("scenario-role").value);
+    else master = null;
+    if (master) master = await withLocalDiagrams(master, $("scenario-diagrams").files[0], { role: $("scenario-role").value, depot: $("scenario-depot").value });
     if (!master) {
       $("scenario-reference-info").textContent = "Upload a defunct master to build its job reference.";
       return;
@@ -99,9 +93,9 @@ async function previewReference() {
     const imported = Object.entries(master.diagramData || {});
     const coverageText = $("scenario-role").value === "guard"
       ? "Guard comparison times come from the defunct master roster; diagram kilometres are not used."
-      : `${imported.length} diagram time records. ${kilometreCoverage(master.diagramCoverage)} ${master.diagramCoverage?.photoDiagrams || 0} diagrams verified from owner photos.`;
+      : `${imported.length} local diagram time records. ${kilometreCoverage(master.diagramCoverage)}`;
     $("scenario-reference-info").textContent = `${jobs.length} job labels observed in ${reference.sourceFile}. ${coverageText} ${conflicts.length ? conflicts.map(job => job.job).join(", ") + " has line-specific times in the master." : ""}`;
-    $("scenario-reference-table").innerHTML = `<table><caption>Imported diagrams and times observed in the defunct master</caption><thead><tr><th scope="col">Job</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Length</th><th scope="col">Km</th><th scope="col">Source</th></tr></thead><tbody>${imported.map(([job, diagram]) => `<tr><th scope="row">${escape(job)}<small>${escape(diagram.dayPattern)}</small></th><td>${escape(diagram.signOn)}</td><td>${escape(diagram.offDuty)}</td><td>${durationText(Math.round(diagram.rosteredHrs * 60))}</td><td>${typeof diagram.rosteredKm === "number" ? diagram.rosteredKm : escape(diagram.kilometresStatus || "Unknown")}</td><td>${diagram.referenceSource === "owner-supplied-photo" ? "Owner photo" : "Imported diagram"}${diagram.sourceFlag ? ` · ${escape(diagram.sourceFlag)}` : ""}</td></tr>`).join("")}${jobs.flatMap(job => job.variants.map(variant => `<tr><th scope="row">${escape(job.job)}<small>${escape(variant.weekdays.join(", "))}</small></th><td>${time(variant.start)}</td><td>${time(variant.finish)}</td><td>${durationText(variant.durationMinutes)}</td><td>Unknown</td><td>Master roster · inferred</td></tr>`)).join("")}</tbody></table>`;
+    $("scenario-reference-table").innerHTML = `<table><caption>Imported diagrams and times observed in the defunct master</caption><thead><tr><th scope="col">Job</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Length</th><th scope="col">Km</th><th scope="col">Source</th></tr></thead><tbody>${imported.map(([job, diagram]) => `<tr><th scope="row">${escape(job)}<small>${escape(diagram.dayPattern)}</small></th><td>${escape(diagram.signOn)}</td><td>${escape(diagram.offDuty)}</td><td>${durationText(Math.round(diagram.rosteredHrs * 60))}</td><td>${typeof diagram.rosteredKm === "number" ? diagram.rosteredKm : escape(diagram.kilometresStatus || "Unknown")}</td><td>${diagram.referenceSource === "owner-supplied-photo" ? "Owner photo" : "Local upload"}${diagram.sourceFlag ? ` · ${escape(diagram.sourceFlag)}` : ""}</td></tr>`).join("")}${jobs.flatMap(job => job.variants.map(variant => `<tr><th scope="row">${escape(job.job)}<small>${escape(variant.weekdays.join(", "))}</small></th><td>${time(variant.start)}</td><td>${time(variant.finish)}</td><td>${durationText(variant.durationMinutes)}</td><td>Unknown</td><td>Master roster · inferred</td></tr>`)).join("")}</tbody></table>`;
     referenceDownloadUrl = URL.createObjectURL(new Blob([JSON.stringify({ ...reference, importedDiagrams: master.diagramData || {}, diagramCoverage: master.diagramCoverage || null }, null, 2)], { type: "application/json" }));
     $("scenario-reference-download").href = referenceDownloadUrl;
     $("scenario-reference-download").download = `defunct-${$("scenario-role").value}-job-reference.json`;
@@ -112,25 +106,7 @@ async function previewReference() {
 }
 
 async function uploadedMaster(file) {
-  const raw = await readPdf(file);
-  // Some draft PDFs merge the line heading with the first Sunday date.
-  for (const page of raw.pages) {
-    const header = page.items.find(item => /^Line\s+\d{1,2}\/\d{1,2}\/\d{4}$/.test(item.str));
-    const sunday = page.items.find(item => item.str === "SUN");
-    if (header && sunday) {
-      header.str = header.str.replace(/^Line\s+/, "");
-      header.x = sunday.x;
-    }
-  }
-  const master = parseRoster(raw, "master");
-  if (!master.rows.length || !master.rows.some(row => row.cells.some(cell => cell.status === "WORK")))
-    throw new Error(`${file.name} has no recognised master roster shifts.`);
-  master.jobDictionary = buildJobDictionary(master.rows);
-  const headerText = raw.pages[0]?.text || "";
-  const role = /\bGuards?\b/i.test(headerText) ? "guard" : /\bDrivers?\b/i.test(headerText) ? "driver" : null;
-  if (role && role !== $("scenario-role").value)
-    throw new Error(`${file.name} is a ${role} master. Check the selected role.`);
-  return master;
+  return readMaster(file, $("scenario-role").value);
 }
 
 async function loadMasters(current, depot, role) {
@@ -152,10 +128,7 @@ async function loadMasters(current, depot, role) {
     const diagrams = catalogue.referenceMasters.find(item => item.depot === depot && item.role === role);
     if (diagrams) master.diagramData = (await json(`./data/masters/${diagrams.path}`)).diagramData;
   }
-  let defunct;
-  if (defunctFile) defunct = await uploadedMaster(defunctFile);
-  else defunct = await bundledDefunct(depot, role);
-  if (!defunct) throw new Error("Upload the defunct master for this depot and role in Comparison settings.");
+  const defunct = await withLocalDiagrams(await uploadedMaster(defunctFile), $("scenario-diagrams").files[0], { role, depot });
   defunct.rosterJobReference = buildRosterJobReference(defunct);
   return { master, defunct };
 }
@@ -458,6 +431,7 @@ for (const button of document.querySelectorAll("[data-result-view]")) button.onc
 $("scenario-role").onchange = updateSelection;
 $("scenario-depot").onchange = updateSelection;
 $("scenario-defunct").onchange = previewReference;
+$("scenario-diagrams").onchange = previewReference;
 $("scenario-grade").addEventListener("change", () => { $("scenario-custom-rate").hidden = Boolean($("scenario-grade").value); });
 $("scenario-form").addEventListener("change", () => { report = null; $("scenario-results").hidden = true; $("scenario-status").textContent = ""; });
 $("scenario-xlsx").onclick = async () => {
@@ -558,7 +532,7 @@ $("scenario-download").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 try {
-  [catalogue, defunctCatalogue] = await Promise.all([json("./data/masters/index.json"), json("./data/scenarios/index.json")]);
+  catalogue = await json("./data/masters/index.json");
   $("scenario-depot").innerHTML = catalogue.depots.map(depot => `<option value="${escape(depot.id)}">${escape(depot.name)}</option>`).join("");
   updateSelection();
 } catch (error) {

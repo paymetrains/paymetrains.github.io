@@ -8,7 +8,7 @@ import { buildRosterJobReference, matchingRosterJob } from "../roster-job-refere
 import { claimMinutes, timesheetEntries } from "../scenario-timesheet.mjs";
 import { scenarioTimesheetCsv } from "../scenario-export.mjs";
 import { scenarioKilometres } from "../scenario-kilometres.mjs";
-import { readFileSync } from "node:fs";
+import { localDiagrams } from "../master-input.mjs";
 
 const engine = createRequire(import.meta.url)("../pay-calculator.js");
 const job = (number, start = "06:00", finish = "14:00") => ({ job: String(number), start, finish });
@@ -593,69 +593,24 @@ assert.equal(calculateScenarioLine(kilometreFixture).dates[1].kilometres.defunct
 assert.throws(() => calculateScenarioLine({ ...kilometreFixture, extraKilometres: { "2026-11-16": -1 } }), /extra kilometres/);
 console.log("PASS driver distance assumes current diagram plus entered extras, compares same-job defunct km, separates pay and never invents missing distances");
 
-const sourceCatalogue = JSON.parse(readFileSync(new URL("../data/scenarios/index.json", import.meta.url)));
-assert.equal(sourceCatalogue.masters.length, 24);
-for (const entry of sourceCatalogue.masters) {
-  const value = JSON.parse(readFileSync(new URL(`../data/scenarios/${entry.path}`, import.meta.url)));
-  const master = hydrateReferenceMaster(value);
-  assert.ok(master.lines.size > 0);
-  assert.ok(value.provenance.retrievedAt);
-  assert.ok(value.diagramCoverage.status);
-  for (const diagram of Object.values(value.diagramData)) {
-    assert.ok(/^\d{2}:\d{2}$/.test(diagram.signOn));
-    assert.ok(/^\d{2}:\d{2}$/.test(diagram.offDuty));
-    if (diagram.kilometresStatus !== "known") assert.equal(diagram.rosteredKm, undefined);
-  }
-  if (value.depot === "auburn") {
-    const original = JSON.parse(readFileSync(new URL(`../../archive/defunct-reference-before-import/${entry.path}`, import.meta.url)));
-    assert.deepEqual(value.masterRoster, original.masterRoster);
-  }
-  if (value.depot === "penrith" && value.role === "guard") assert.equal(master.lines.get(229).sourceLine, 301);
-}
-const importedDriver = hydrateReferenceMaster(JSON.parse(readFileSync(new URL("../data/scenarios/auburn-driver-defunct.json", import.meta.url))));
-assert.equal(importedDriver.diagramData["1"].rosteredKm, 90.227);
-assert.equal(importedDriver.diagramData["14"].rosteredKm, 100.337);
-assert.equal(importedDriver.diagramData["2015"].rosteredKm, 127.711);
-assert.equal(importedDriver.diagramCoverage.status, "partial");
-assert.equal(importedDriver.diagramData["5"].kilometresStatus, "known");
-assert.equal(importedDriver.diagramData["5"].rosteredKm, 15.741);
-const manualDriverKm = JSON.parse(readFileSync(new URL("../data/scenarios/auburn-driver-manual-kilometres.json", import.meta.url)));
-for (const [job, km] of Object.entries(manualDriverKm.kilometres)) {
-  assert.equal(matchingKilometres(importedDriver, job, 0).rosteredKm, km);
-}
-assert.equal(matchingDiagram(importedDriver, "4026", 0).start, "1804");
-assert.equal(matchingKilometres(importedDriver, "4026", 0).finish, "0237");
-assert.equal(importedDriver.diagramData["4026"].printedSignOff, "26:37");
-assert.equal(importedDriver.diagramData["4026"].offDutyDayOffset, 1);
-assert.equal(importedDriver.diagramData["4026"].sourceMarker, "M");
-assert.equal(importedDriver.diagramData["2007"].offDuty, "09:52");
-assert.equal(importedDriver.diagramData["23"].dayPattern, "Mon,Wed");
-assert.equal(importedDriver.diagramData["24"].dayPattern, "Tue,Thu");
-assert.equal(matchingDiagram(importedDriver, "23", 2), null);
-assert.equal(importedDriver.diagramCoverage.numericKilometresComplete, true);
-assert.deepEqual(importedDriver.diagramCoverage.missingNumericKilometres, []);
-const photographedJobs = JSON.parse(readFileSync(new URL("../data/scenarios/auburn-driver-photo-diagrams.json", import.meta.url)));
-assert.equal(Object.keys(photographedJobs.diagrams).length, 149);
-for (const [job, photo] of Object.entries(photographedJobs.diagrams)) {
-  const diagram = importedDriver.diagramData[job];
-  assert.equal(diagram.rosteredKm, photo.rosteredKm);
-  assert.equal(diagram.dayPattern, photo.days);
-  assert.equal(diagram.sourcePhoto, photo.sourcePhoto);
-  assert.equal(diagram.referenceSource, "owner-supplied-photo");
-}
-assert.equal(importedDriver.diagramData["3028"].referenceSource, "owner-supplied-photo");
-assert.equal(importedDriver.diagramData["3025"].offDuty, "02:08");
-assert.equal(importedDriver.diagramData["3025"].rosteredKm, 191.762);
-assert.equal(importedDriver.diagramData["3026"].rosteredKm, 160.483);
-assert.equal(matchingKilometres(importedDriver, "4027", 0).rosteredKm, 0);
-const inferredDriverJobs = buildRosterJobReference(importedDriver);
-assert.equal(matchingRosterJob(inferredDriverJobs, "4020", 0).start, "1643");
-assert.equal(matchingRosterJob(inferredDriverJobs, "4020", 0).finish, "0115");
-assert.equal(matchingRosterJob(inferredDriverJobs, "SBDASY1", 7).start, "0600");
-assert.equal(matchingRosterJob(inferredDriverJobs, "SBDASY1", 7).finish, "1400");
-assert.equal(matchingRosterJob(inferredDriverJobs, "4026", 0).start, "1804");
-assert.equal(matchingRosterJob(inferredDriverJobs, "4026", 0).finish, "0237");
-console.log("PASS imported master catalogues validate, preserve supplied Auburn cells, expose real diagram kilometres and retain partial-coverage flags");
+// Synthetic local-input fixtures; no downloaded reference catalogue is needed.
+const local = localDiagrams({ role: "driver", depot: "example", diagrams: {
+  90: { days: "Sun", signOn: "22:00", signOff: "30:30", duration: "8:30", rosteredKm: 0 },
+  91: { days: "Mon,Wed", signOn: "06:00", signOff: "14:00", rosteredKm: 120 },
+} }, { role: "driver", depot: "example" });
+assert.equal(local[90].offDuty, "06:30");
+assert.equal(local[90].offDutyDayOffset, 1);
+assert.equal(local[90].rosteredKm, 0);
+assert.equal(local[90].referenceSource, "local-upload");
+assert.equal(matchingDiagram({ diagramData: local }, "91", 2), null);
+assert.equal(matchingDiagram({ diagramData: local }, "91", 1).start, "0600");
+assert.throws(() => localDiagrams({ role: "guard", diagrams: local }, { role: "driver" }), /different role/);
+assert.throws(() => localDiagrams({ diagrams: { 1: { days: "Sun", signOn: "bad", signOff: "14:00" } } }), /invalid clock/);
+assert.throws(() => localDiagrams({ diagrams: { 1: { days: "Sun", signOn: "06:00", signOff: "14:00", rosteredKm: -1 } } }), /kilometres/);
+const unknownLocal = localDiagrams({ diagrams: { 1: { days: "Sun", signOn: "06:00", signOff: "14:00" } } });
+assert.equal(unknownLocal[1].rosteredKm, undefined);
+assert.equal(unknownLocal[1].kilometresStatus, "unknown");
+console.log("PASS local diagram uploads preserve operating days, overnight clocks, zero kilometres and unknown distances");
 
 const weekdayMaster = {
   fileName: "example.pdf", rows: [{ line: 1, cells: [

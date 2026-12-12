@@ -20,6 +20,9 @@
           <label>Pay grade<select id="job-grade"></select></label>
           <label id="job-custom-rate" hidden>Hourly rate<input id="job-rate" type="number" min="0.01" step="any" required></label>
         </div>
+        <label>Defunct master roster PDF<input id="job-defunct" type="file" accept=".pdf,application/pdf" required></label>
+        <label>Defunct diagrams JSON (optional)<input id="job-diagrams" type="file" accept=".json,application/json"></label>
+        <p class="hint">Files stay on your device. A master PDF supplies job times; a local diagram JSON can supply kilometres.</p>
         <button type="submit" id="job-run" class="primary">Compare jobs</button>
       </form>
       <p id="job-status" role="status" aria-live="polite">Loading ASY references…</p>

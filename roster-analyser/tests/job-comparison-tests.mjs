@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
 import { hydrateReferenceMaster } from "../master-store.mjs";
 import { compareJob, compareAsyJobs, JOB_COMPARISON_WEEK } from "../job-comparison-model.mjs";
 import { blankFortnight } from "../fortnight-model.mjs";
@@ -40,33 +39,32 @@ assert.equal(noRoadsTimes.completeKm, true);
 assert.equal(noRoadsTimes.bestPay, null);
 
 for (const role of ["driver", "guard"]) {
-  const load = path => hydrateReferenceMaster(JSON.parse(readFileSync(new URL(path, import.meta.url))));
-  const master = load(`../data/masters/bundled/auburn-${role}.json`);
-  const defunct = load(`../data/scenarios/auburn-${role}-defunct.json`);
+  const reference = (start, finish, distance) => hydrateReferenceMaster({
+    schemaVersion: 1, depot: "example", role,
+    masterRoster: { 1: Array.from({ length: 14 }, () => ({ job: "1", start, finish })),
+      2: Array.from({ length: 14 }, () => ({ job: "RR", start: "06:00", finish: "14:00" })) },
+    diagramData: { 1: { dayPattern: "Sun-Sat", signOn: start, offDuty: finish, rosteredHrs: 8, rosteredKm: distance } },
+  });
+  const master = reference("06:00", "14:00", 100);
+  const defunct = reference("05:00", "13:00", 80);
   const rows = compareAsyJobs({ engine, master, defunct, role, rate: 50, start: "2026-11-15" });
   assert.deepEqual(compareAsyJobs({ engine, master, defunct, role, rate: 50 }), rows);
-  assert.ok(rows.length > 100);
+  assert.ok(rows.length >= 2);
   assert.ok(rows.every(row => row.extraPay === null || row.extraPay >= 0));
   assert.ok(rows.every(row => row.worked == null || row.worked.jobNumber === row.job));
   if (role === "guard") assert.ok(rows.every(row => row.kilometres === null && row.extraKm === null));
   else {
-    const job = rows.find(row => row.job === "4021");
-    assert.equal(job.kilometres.currentKm, 166.162);
-    assert.equal(job.kilometres.defunctKm, 92.7);
-    assert.equal(job.extraKm, 73.462);
-    const zeroKmJob = rows.find(row => row.job === "11");
-    assert.equal(zeroKmJob.kilometres.defunctKm, 0);
-    assert.equal(zeroKmJob.completeKm, true);
-    assert.equal(zeroKmJob.extraKm, zeroKmJob.kilometres.currentKm);
-    assert.ok(rows.filter(row => /^\d+$/.test(row.job)).every(row => row.completeKm));
-    for (const row of rows.filter(row => ["RR", "SBY"].includes(row.job))) {
+    const job = rows.find(row => row.job === "1");
+    assert.equal(job.kilometres.currentKm, 100);
+    assert.equal(job.kilometres.defunctKm, 80);
+    assert.equal(job.extraKm, 20);
+    for (const row of rows.filter(row => row.job === "RR")) {
       assert.equal(row.kilometres.currentKm, 0);
       assert.equal(row.kilometres.defunctKm, 0);
       assert.equal(row.extraKm, 0);
       assert.equal(row.completeKm, true);
     }
-    assert.ok(rows.some(row => row.issue));
   }
-  console.log(`PASS ASY ${role} comparisons price current jobs only, preserve missing data and exclude line-based WOBOD and guarantee`);
+  console.log(`PASS synthetic ${role} references price current jobs only and preserve same-job kilometre and time comparisons`);
 }
 console.log("PASS same-job time and kilometre comparisons use the shared engine without reversing worked/reference diagrams");

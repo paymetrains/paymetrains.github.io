@@ -1,3 +1,4 @@
+import { readMaster, withLocalDiagrams } from "./master-input.mjs";
 import { hydrateReferenceMaster } from "./master-store.mjs";
 import { buildRosterJobReference } from "./roster-job-reference.mjs";
 import { compareAsyJobs } from "./job-comparison-model.mjs";
@@ -31,6 +32,8 @@ function changeRole() {
   $("job-day").value = "all";
   $("job-sort").querySelector('option[value="km"]').disabled = role !== "driver";
   $("job-results").hidden = true;
+  $("job-defunct").value = "";
+  $("job-diagrams").value = "";
 }
 
 async function json(path) {
@@ -40,15 +43,12 @@ async function json(path) {
 }
 
 async function load(role) {
-  if (!references[role]) {
-    const [current, old] = await Promise.all([json(`./data/masters/bundled/auburn-${role}.json`), json(`./data/scenarios/auburn-${role}-defunct.json`)]);
-    const master = hydrateReferenceMaster(current);
-    const defunct = hydrateReferenceMaster(old);
-    master.rosterJobReference = buildRosterJobReference(master);
-    defunct.rosterJobReference = buildRosterJobReference(defunct);
-    references[role] = { master, defunct };
-  }
-  return references[role];
+  if (!references[role]) references[role] = await json(`./data/masters/bundled/auburn-${role}.json`);
+  const master = hydrateReferenceMaster(references[role]);
+  const defunct = await withLocalDiagrams(await readMaster($("job-defunct").files[0], role), $("job-diagrams").files[0], { role, depot: "auburn" });
+  master.rosterJobReference = buildRosterJobReference(master);
+  defunct.rosterJobReference = buildRosterJobReference(defunct);
+  return { master, defunct };
 }
 
 function render() {
@@ -96,4 +96,4 @@ $("comparison-form").addEventListener("input", () => {
 $("job-grade").addEventListener("change", () => { $("job-custom-rate").hidden = Boolean($("job-grade").value); });
 for (const id of ["job-search", "job-day", "job-sort"]) $(id).addEventListener(id === "job-search" ? "input" : "change", render);
 changeRole();
-load("driver").then(() => { $("job-status").textContent = "ASY references ready. Choose your settings and compare jobs."; }).catch(error => { $("job-status").textContent = error.message; });
+$("job-status").textContent = "Upload your defunct master to compare jobs. Files are read locally and are not saved or uploaded.";
