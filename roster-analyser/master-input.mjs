@@ -1,8 +1,20 @@
+import { toReferenceMaster } from "./roster-format.mjs";
+import { hydrateReferenceMaster } from "./master-store.mjs";
 import { readPdf } from "./pdf-reader.mjs";
 import { parseRoster, buildJobDictionary } from "./roster-core.mjs";
 
-export async function readMaster(file, role) {
-  if (!file) throw new Error("Upload a defunct master roster PDF for this run.");
+export async function readMaster(file, role, depot) {
+  if (!file) throw new Error("Upload a master roster PDF or JSON for this run.");
+  if (/\.json$/i.test(file.name || "")) {
+    if (file.size > 10 * 1024 * 1024) throw new Error("Choose a roster JSON smaller than 10 MB.");
+    let value;
+    try { value = JSON.parse(await file.text()); } catch { throw new Error("Could not read the roster JSON."); }
+    if (value.role !== role || depot && value.depot !== depot) throw new Error("The roster JSON is for a different depot or role.");
+    const master = hydrateReferenceMaster(toReferenceMaster(value));
+    master.fileName = file.name;
+    master.source = "local-upload";
+    return master;
+  }
   const raw = await readPdf(file);
   for (const page of raw.pages) {
     const header = page.items.find(item => /^Line\s+\d{1,2}\/\d{1,2}\/\d{4}$/.test(item.str));
@@ -30,6 +42,7 @@ export function localDiagrams(value, { role, depot } = {}) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Choose a diagram JSON object.");
   if (value.role && role && value.role !== role) throw new Error("Diagram JSON is for a different role.");
   if (value.depot && depot && value.depot !== depot) throw new Error("Diagram JSON is for a different depot.");
+  if (value.schemaVersion === 2) return toReferenceMaster(value).diagramData;
   const entries = value.diagrams || value.diagramData;
   if (!entries || typeof entries !== "object" || Array.isArray(entries) || !Object.keys(entries).length)
     throw new Error("Diagram JSON needs a diagrams or diagramData object.");
@@ -65,6 +78,7 @@ export async function withLocalDiagrams(master, file, options) {
   let value;
   try { value = JSON.parse(await file.text()); } catch { throw new Error("Could not read the diagram JSON."); }
   master.diagramData = localDiagrams(value, options);
+  if (value.schemaVersion === 2) master.kilometreData = toReferenceMaster(value).kilometreData;
   master.diagramCoverage = { status: "local-upload", diagramTimes: Object.keys(master.diagramData).length };
   return master;
 }

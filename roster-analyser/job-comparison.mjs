@@ -37,8 +37,8 @@ function changeRole() {
 }
 
 async function load(role) {
-  const master = await withLocalDiagrams(await readMaster($("job-current").files[0], role), $("job-current-diagrams").files[0], { role, depot: "auburn" });
-  const defunct = await withLocalDiagrams(await readMaster($("job-defunct").files[0], role), $("job-diagrams").files[0], { role, depot: "auburn" });
+  const master = await withLocalDiagrams(await readMaster($("job-current").files[0], role, "auburn"), $("job-current-diagrams").files[0], { role, depot: "auburn" });
+  const defunct = await withLocalDiagrams(await readMaster($("job-defunct").files[0], role, "auburn"), $("job-diagrams").files[0], { role, depot: "auburn" });
   master.rosterJobReference = buildRosterJobReference(master);
   defunct.rosterJobReference = buildRosterJobReference(defunct);
   return { master, defunct };

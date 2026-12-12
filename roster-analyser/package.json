@@ -2,7 +2,7 @@
   "scripts": {
     "start": "node ./scripts/serve.mjs",
     "convert-master": "node ./scripts/convert-master.mjs",
-    "test": "node ./scripts/check-privacy.mjs && node ./tests/normal-comparison-tests.mjs && node ./tests/payslip-import-tests.mjs && node ./tests/roster-parser-tests.mjs && node ./tests/run-tests.mjs && node ./tests/fortnight-tests.mjs && node ./tests/scenario-tests.mjs && node ./tests/job-comparison-tests.mjs",
+    "test": "node ./scripts/check-privacy.mjs && node ./tests/roster-format-tests.mjs && node ./tests/normal-comparison-tests.mjs && node ./tests/payslip-import-tests.mjs && node ./tests/roster-parser-tests.mjs && node ./tests/run-tests.mjs && node ./tests/fortnight-tests.mjs && node ./tests/scenario-tests.mjs && node ./tests/job-comparison-tests.mjs",
     "check-privacy": "node ./scripts/check-privacy.mjs"
   }
 }

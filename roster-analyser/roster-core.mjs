@@ -794,6 +794,10 @@ function findDiagram(diagramData, job) {
 
 function referenceDiagram(diagram, job, dayIndex) {
   if (!diagram) return null;
+  if (Array.isArray(diagram.variants)) {
+    const matches = diagram.variants.map(variant => referenceDiagram(variant, job, dayIndex)).filter(Boolean);
+    return matches.length === 1 ? matches[0] : null;
+  }
   const day = DIAGRAM_DAYS[dayIndex % 7];
   const kmByDay = diagram.kmByDay || {};
   const matchesDay = diagram.dayPattern.split(",").some(pattern => {

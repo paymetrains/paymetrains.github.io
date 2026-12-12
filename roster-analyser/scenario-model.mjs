@@ -34,6 +34,10 @@ export function matchingDiagram(master, job, dayIndex) {
   const key = job.replace(/^0+(?=\d+$)/, "").toUpperCase();
   const diagram = master.diagramData?.[job] || master.diagramData?.[key];
   if (!diagram) return null;
+  if (Array.isArray(diagram.variants)) {
+    const matches = diagram.variants.map(variant => matchingDiagram({ diagramData: { [job]: variant } }, job, dayIndex)).filter(Boolean);
+    return matches.length === 1 ? matches[0] : null;
+  }
   const day = dayIndex % 7;
   const matches = diagram.dayPattern.split(",").some(pattern => {
     const [first, last = first] = pattern.trim().split("-").map(name => days.indexOf(name.trim()));

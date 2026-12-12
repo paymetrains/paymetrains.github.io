@@ -1,3 +1,4 @@
+import { readMaster } from "./master-input.mjs";
 import { payslipMarkup } from "./payslip-view.mjs";
 import { defaultNormalReference, normalEditedJobReference, diagramOpportunities } from "./normal-comparison.mjs";
 import { readPdf } from "./pdf-reader.mjs";
@@ -858,7 +859,7 @@ $("master-file").onchange = () =>
     const file = $("master-file").files[0];
     if (!file) return;
     try {
-      const parsed = parseRoster(await readPdf(file), "master");
+      const parsed = await readMaster(file, $("role").value, depotId());
       if (
         !parsed.rows.length ||
         (!Object.keys(parsed.jobDictionary.jobs).length &&

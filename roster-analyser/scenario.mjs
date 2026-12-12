@@ -90,7 +90,7 @@ async function previewReference() {
     const reference = buildRosterJobReference(master);
     const jobs = Object.values(reference.jobs);
     const conflicts = jobs.filter(job => job.conflictingWeekdays.length);
-    const imported = Object.entries(master.diagramData || {});
+    const imported = Object.entries(master.diagramData || {}).flatMap(([job, diagram]) => (diagram.variants || [diagram]).map(variant => [job, variant]));
     const coverageText = $("scenario-role").value === "guard"
       ? "Guard comparison times come from the defunct master roster; diagram kilometres are not used."
       : `${imported.length} local diagram time records. ${kilometreCoverage(master.diagramCoverage)}`;
@@ -106,7 +106,7 @@ async function previewReference() {
 }
 
 async function uploadedMaster(file) {
-  return readMaster(file, $("scenario-role").value);
+  return readMaster(file, $("scenario-role").value, $("scenario-depot").value);
 }
 
 async function loadMasters(current, depot, role) {
