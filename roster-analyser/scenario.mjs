@@ -1,4 +1,4 @@
-import { readMaster, withLocalDiagrams } from "./master-input.mjs";
+import { readStoredMaster, readMaster, withLocalDiagrams } from "./master-input.mjs";
 import { readPdf } from "./pdf-reader.mjs";
 import { parseRoster, toIsoDate, shiftDurationMinutes, hasActualRosterWork } from "./roster-core.mjs";
 import { calculateScenarioLine, activeScenarioRows } from "./scenario-model.mjs";
@@ -62,7 +62,7 @@ function updateSelection() {
   updateGrades(role);
   $("scenario-grade").value = role === "guard" ? "Guard Thereafter" : "Driver Thereafter";
   $("scenario-grade").dispatchEvent(new Event("change"));
-  $("scenario-master-info").textContent = "Upload both current and defunct masters for this run. Files are read locally and are not saved or uploaded. Driver distances can be entered in the results.";
+  $("scenario-master-info").textContent = "Stored masters are used when available. Upload a master to override it for this run. Driver distances can be entered in the results.";
   $("scenario-existing").value = "";
   $("scenario-defunct").value = "";
   $("scenario-diagrams").value = "";
@@ -80,7 +80,7 @@ async function previewReference() {
     const file = $("scenario-defunct").files[0];
     let master;
     if (file) master = await uploadedMaster(file);
-    else master = null;
+    else master = await readStoredMaster(null, $("scenario-role").value, $("scenario-depot").value, "defunct");
     if (master) master = await withLocalDiagrams(master, $("scenario-diagrams").files[0], { role: $("scenario-role").value, depot: $("scenario-depot").value });
     if (!master) {
       $("scenario-reference-info").textContent = "Upload a defunct master to build its job reference.";
@@ -112,8 +112,8 @@ async function uploadedMaster(file) {
 async function loadMasters(current, depot, role) {
   const existingFile = $("scenario-existing").files[0];
   const defunctFile = $("scenario-defunct").files[0];
-  const master = await withLocalDiagrams(await uploadedMaster(existingFile), $("scenario-current-diagrams").files[0], { role, depot });
-  const defunct = await withLocalDiagrams(await uploadedMaster(defunctFile), $("scenario-diagrams").files[0], { role, depot });
+  const master = await withLocalDiagrams(await readStoredMaster(existingFile, role, depot, "current"), $("scenario-current-diagrams").files[0], { role, depot });
+  const defunct = await withLocalDiagrams(await readStoredMaster(defunctFile, role, depot, "defunct"), $("scenario-diagrams").files[0], { role, depot });
   defunct.rosterJobReference = buildRosterJobReference(defunct);
   return { master, defunct };
 }

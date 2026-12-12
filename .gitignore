@@ -3,6 +3,9 @@ output/
 outputs/
 .playwright-cli/
 .codex-attachments/
+New folder/
+*.[pP][dD][fF]
+*.[zZ][iI][pP]
 node_modules/
 # Private roster inputs and generated source documents stay local.
 **/ocr-work/

@@ -31,11 +31,11 @@
         <label>Pay grade<select id="scenario-grade"></select></label>
         <label id="scenario-custom-rate" hidden>Hourly rate ($)<input id="scenario-rate" type="number" min="0.01" step="any" required></label>
         <label>Fortnight roster PDF<input id="scenario-current" type="file" accept=".pdf,application/pdf" required></label>
-        <label>Current master roster PDF or JSON<input id="scenario-existing" type="file" accept="application/pdf,.pdf,application/json,.json" required></label>
-        <label>Defunct master roster PDF or JSON<input id="scenario-defunct" type="file" accept="application/pdf,.pdf,application/json,.json" required></label>
         <p id="scenario-master-info" class="hint">Checking included masters and diagrams…</p>
         <details class="shift-options">
           <summary>Comparison settings</summary>
+        <label>Override current master (optional PDF or JSON)<input id="scenario-existing" type="file" accept="application/pdf,.pdf,application/json,.json"></label>
+        <label>Override defunct master (optional PDF or JSON)<input id="scenario-defunct" type="file" accept="application/pdf,.pdf,application/json,.json"></label>
           <label class="check-label"><input id="scenario-cross-line" type="checkbox">Compare different current and defunct lines</label>
           <fieldset id="scenario-line-pair" hidden disabled>
             <legend>Lines to compare</legend>

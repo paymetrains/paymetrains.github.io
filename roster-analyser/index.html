@@ -49,12 +49,13 @@
           <label id="custom-rate-field" hidden>Hourly rate ($)<input
             id="pay-rate" type="number" inputmode="decimal" min="0.01"
             step="any" placeholder="Enter rate"></label>
-          <div id="master-upload">
+          <details id="master-upload" class="shift-options">
+            <summary>Override master roster</summary>
             <label class="upload">Master roster PDF or JSON<input id="master-file" type="file" accept="application/pdf,.pdf,application/json,.json"></label>
             <p id="master-info" class="hint">Upload a master for roster import or line prefilling. Manual entry works without one.</p>
             <p class="hint">Read locally for this session. Never uploaded or saved by the site.</p>
             <button id="clear-master" type="button" class="text-button" hidden>Clear master</button>
-          </div>
+          </details>
           <label>Line<select id="manual-line" aria-describedby="manual-line-info">
             <option value="">Select your line</option>
           </select></label>

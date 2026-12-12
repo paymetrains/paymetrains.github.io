@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, resolve, join, extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateRoster } from "../roster-format.mjs";
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const entries = await readdir(app, { withFileTypes: true });
@@ -19,6 +20,15 @@ for (const [name, text] of contents) {
   await writeFile(join(destination, name), output);
 }
 await cp(join(app, "data/masters/index.json"), join(destination, "data/masters/index.json"), { recursive: true });
+const catalogue = JSON.parse(await readFile(join(app, "data/masters/index.json"), "utf8"));
+for (const entry of catalogue.referenceMasters || []) {
+  if (!/^rosters\/[a-z0-9-]+\.json$/.test(entry.path || "")) throw new Error("Invalid roster catalogue path.");
+  const input = join(app, "data/masters", entry.path);
+  const value = validateRoster(JSON.parse(await readFile(input, "utf8")));
+  if (value.depot !== entry.depot || value.role !== entry.role || value.roster !== entry.roster)
+    throw new Error("Roster catalogue metadata mismatch.");
+  await cp(input, join(destination, "data/masters", entry.path), { recursive: true });
+}
 for (const name of ["vendor", "roster-analyser"]) await cp(join(app, name), join(destination, name), { recursive: true });
 // GitHub Actions consumes this output; the directory contains only runtime files.
 console.log(`directory=${destination}`);

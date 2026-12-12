@@ -1,0 +1,2015 @@
+{
+  "schemaVersion": 2,
+  "depot": "cronulla",
+  "role": "guard",
+  "roster": "current",
+  "shifts": [
+    {
+      "id": "shift-0038",
+      "jobNumber": "01RR",
+      "startTime": "13:00",
+      "finishTime": "21:00",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        2
+      ]
+    },
+    {
+      "id": "shift-0021",
+      "jobNumber": "02RR",
+      "startTime": "07:00",
+      "finishTime": "15:00",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        3
+      ]
+    },
+    {
+      "id": "shift-0028",
+      "jobNumber": "5411",
+      "startTime": "03:05",
+      "finishTime": "10:51",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0005",
+      "jobNumber": "5412",
+      "startTime": "03:06",
+      "finishTime": "11:33",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0004",
+      "jobNumber": "5413",
+      "startTime": "03:16",
+      "finishTime": "10:46",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0011",
+      "jobNumber": "5414",
+      "startTime": "04:48",
+      "finishTime": "12:48",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        4
+      ]
+    },
+    {
+      "id": "shift-0008",
+      "jobNumber": "5415",
+      "startTime": "05:45",
+      "finishTime": "14:48",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0003",
+      "jobNumber": "5416",
+      "startTime": "07:53",
+      "finishTime": "16:45",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0002",
+      "jobNumber": "5417",
+      "startTime": "08:25",
+      "finishTime": "17:15",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0015",
+      "jobNumber": "5418",
+      "startTime": "13:03",
+      "finishTime": "20:46",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        3
+      ]
+    },
+    {
+      "id": "shift-0018",
+      "jobNumber": "5419",
+      "startTime": "13:03",
+      "finishTime": "21:02",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0013",
+      "jobNumber": "5420",
+      "startTime": "13:18",
+      "finishTime": "21:33",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0014",
+      "jobNumber": "5421",
+      "startTime": "14:06",
+      "finishTime": "21:36",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0030",
+      "jobNumber": "5422",
+      "startTime": "16:34",
+      "finishTime": "01:33",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0031",
+      "jobNumber": "5423",
+      "startTime": "17:21",
+      "finishTime": "01:45",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "shift-0029",
+      "jobNumber": "6411",
+      "startTime": "03:05",
+      "finishTime": "11:33",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0023",
+      "jobNumber": "6412",
+      "startTime": "03:06",
+      "finishTime": "11:33",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0036",
+      "jobNumber": "6413",
+      "startTime": "03:16",
+      "finishTime": "10:51",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0006",
+      "jobNumber": "6414",
+      "startTime": "05:45",
+      "finishTime": "14:48",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0027",
+      "jobNumber": "6415",
+      "startTime": "07:04",
+      "finishTime": "15:48",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0022",
+      "jobNumber": "6416",
+      "startTime": "07:41",
+      "finishTime": "16:45",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0033",
+      "jobNumber": "6417",
+      "startTime": "13:38",
+      "finishTime": "22:33",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0043",
+      "jobNumber": "6418",
+      "startTime": "13:53",
+      "finishTime": "21:23",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0032",
+      "jobNumber": "6419",
+      "startTime": "15:23",
+      "finishTime": "23:03",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0019",
+      "jobNumber": "6420",
+      "startTime": "16:34",
+      "finishTime": "01:33",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0016",
+      "jobNumber": "6421",
+      "startTime": "17:04",
+      "finishTime": "01:45",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        5
+      ]
+    },
+    {
+      "id": "shift-0024",
+      "jobNumber": "7411",
+      "startTime": "03:25",
+      "finishTime": "11:52",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0009",
+      "jobNumber": "7412",
+      "startTime": "03:28",
+      "finishTime": "11:36",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0007",
+      "jobNumber": "7413",
+      "startTime": "03:38",
+      "finishTime": "12:06",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0040",
+      "jobNumber": "7414",
+      "startTime": "06:31",
+      "finishTime": "14:52",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0034",
+      "jobNumber": "7415",
+      "startTime": "16:33",
+      "finishTime": "00:49",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0039",
+      "jobNumber": "7416",
+      "startTime": "17:57",
+      "finishTime": "02:25",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0017",
+      "jobNumber": "7417",
+      "startTime": "18:27",
+      "finishTime": "02:55",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0044",
+      "jobNumber": "7418",
+      "startTime": "18:57",
+      "finishTime": "02:56",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        6
+      ]
+    },
+    {
+      "id": "shift-0010",
+      "jobNumber": "8411",
+      "startTime": "03:25",
+      "finishTime": "11:36",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0025",
+      "jobNumber": "8412",
+      "startTime": "03:28",
+      "finishTime": "11:22",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0037",
+      "jobNumber": "8413",
+      "startTime": "03:38",
+      "finishTime": "12:06",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0001",
+      "jobNumber": "8414",
+      "startTime": "06:26",
+      "finishTime": "14:36",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0035",
+      "jobNumber": "8415",
+      "startTime": "15:03",
+      "finishTime": "22:57",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0041",
+      "jobNumber": "8416",
+      "startTime": "18:03",
+      "finishTime": "01:33",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0012",
+      "jobNumber": "8417",
+      "startTime": "18:33",
+      "finishTime": "02:03",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0020",
+      "jobNumber": "8418",
+      "startTime": "18:47",
+      "finishTime": "02:17",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        0
+      ]
+    },
+    {
+      "id": "shift-0026",
+      "jobNumber": "SBGCRO1",
+      "startTime": "06:00",
+      "finishTime": "14:00",
+      "finishDayOffset": 0,
+      "kilometres": null,
+      "days": [
+        3
+      ]
+    },
+    {
+      "id": "shift-0042",
+      "jobNumber": "SBGCRO2",
+      "startTime": "16:00",
+      "finishTime": "00:00",
+      "finishDayOffset": 1,
+      "kilometres": null,
+      "days": [
+        3
+      ]
+    },
+    {
+      "id": "shift-0045",
+      "jobNumber": "SBY",
+      "startTime": "04:00",
+      "finishTime": "12:00",
+      "finishDayOffset": 0,
+      "kilometres": null
+    },
+    {
+      "id": "shift-0046",
+      "jobNumber": "SBY",
+      "startTime": "05:00",
+      "finishTime": "13:00",
+      "finishDayOffset": 0,
+      "kilometres": null
+    },
+    {
+      "id": "shift-0047",
+      "jobNumber": "SBY",
+      "startTime": "16:00",
+      "finishTime": "00:00",
+      "finishDayOffset": 1,
+      "kilometres": null
+    }
+  ],
+  "lines": [
+    {
+      "lineNumber": 1,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0001"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 4,
+          "status": "off"
+        },
+        {
+          "dayIndex": 5,
+          "status": "off"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0006"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0007"
+        }
+      ]
+    },
+    {
+      "lineNumber": 2,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0006"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0009"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0010"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0011"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 3,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0012"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 4,
+          "status": "off"
+        },
+        {
+          "dayIndex": 5,
+          "status": "off"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0015"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0016"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0017"
+        }
+      ]
+    },
+    {
+      "lineNumber": 4,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0019"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0017"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0020"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0021"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0022"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 5,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "status": "off"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0023"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0024"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0025"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0026"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0027"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 6,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0021"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0029"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0007"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 10,
+          "status": "off"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0029"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0009"
+        }
+      ]
+    },
+    {
+      "lineNumber": 7,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0020"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0032"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 10,
+          "status": "off"
+        },
+        {
+          "dayIndex": 11,
+          "status": "off"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0033"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0034"
+        }
+      ]
+    },
+    {
+      "lineNumber": 8,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0016"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0034"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0035"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 9,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0025"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0022"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "off"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0036"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0024"
+        }
+      ]
+    },
+    {
+      "lineNumber": 10,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0037"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0003"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 5,
+          "status": "off"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0037"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 11,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 11,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0038"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0015"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0033"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0039"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "off"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0032"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0039"
+        }
+      ]
+    },
+    {
+      "lineNumber": 12,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0035"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 3,
+          "status": "off"
+        },
+        {
+          "dayIndex": 4,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 5,
+          "status": "off"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0012"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0019"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 13,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0011"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0027"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0040"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0001"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0008"
+        },
+        {
+          "dayIndex": 11,
+          "status": "off"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 14,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0010"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 2,
+          "status": "off"
+        },
+        {
+          "dayIndex": 3,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0005"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0036"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0028"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0004"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0023"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0040"
+        }
+      ]
+    },
+    {
+      "lineNumber": 15,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0041"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0042"
+        },
+        {
+          "dayIndex": 4,
+          "status": "off"
+        },
+        {
+          "dayIndex": 5,
+          "status": "off"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0038"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0018"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0043"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0044"
+        }
+      ]
+    },
+    {
+      "lineNumber": 16,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0002"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0014"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0013"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0043"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0044"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0041"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0030"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0031"
+        },
+        {
+          "dayIndex": 11,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 201,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "off"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0045"
+        }
+      ]
+    },
+    {
+      "lineNumber": 202,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 9,
+          "status": "off"
+        },
+        {
+          "dayIndex": 10,
+          "status": "off"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0046"
+        }
+      ]
+    },
+    {
+      "lineNumber": 203,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "status": "off"
+        },
+        {
+          "dayIndex": 9,
+          "status": "off"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0047"
+        }
+      ]
+    },
+    {
+      "lineNumber": 204,
+      "days": [
+        {
+          "dayIndex": 0,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 3,
+          "status": "off"
+        },
+        {
+          "dayIndex": 4,
+          "status": "off"
+        },
+        {
+          "dayIndex": 5,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 6,
+          "status": "off"
+        },
+        {
+          "dayIndex": 7,
+          "status": "off"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 13,
+          "shiftId": "shift-0047"
+        }
+      ]
+    },
+    {
+      "lineNumber": 205,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "status": "off"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 206,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0045"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0046"
+        },
+        {
+          "dayIndex": 10,
+          "status": "off"
+        },
+        {
+          "dayIndex": 11,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 12,
+          "status": "off"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 207,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "status": "off"
+        },
+        {
+          "dayIndex": 2,
+          "status": "off"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 10,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 11,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 12,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    },
+    {
+      "lineNumber": 208,
+      "days": [
+        {
+          "dayIndex": 0,
+          "status": "off"
+        },
+        {
+          "dayIndex": 1,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 2,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 3,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 4,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 5,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 6,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 7,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 8,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 9,
+          "shiftId": "shift-0047"
+        },
+        {
+          "dayIndex": 10,
+          "status": "off"
+        },
+        {
+          "dayIndex": 11,
+          "status": "off"
+        },
+        {
+          "dayIndex": 12,
+          "status": "ado"
+        },
+        {
+          "dayIndex": 13,
+          "status": "off"
+        }
+      ]
+    }
+  ]
+}

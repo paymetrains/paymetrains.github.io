@@ -1,4 +1,4 @@
-import { readMaster, withLocalDiagrams } from "./master-input.mjs";
+import { readStoredMaster, withLocalDiagrams } from "./master-input.mjs";
 import { buildRosterJobReference } from "./roster-job-reference.mjs";
 import { compareAsyJobs } from "./job-comparison-model.mjs";
 
@@ -37,8 +37,8 @@ function changeRole() {
 }
 
 async function load(role) {
-  const master = await withLocalDiagrams(await readMaster($("job-current").files[0], role, "auburn"), $("job-current-diagrams").files[0], { role, depot: "auburn" });
-  const defunct = await withLocalDiagrams(await readMaster($("job-defunct").files[0], role, "auburn"), $("job-diagrams").files[0], { role, depot: "auburn" });
+  const master = await withLocalDiagrams(await readStoredMaster($("job-current").files[0], role, "auburn", "current"), $("job-current-diagrams").files[0], { role, depot: "auburn" });
+  const defunct = await withLocalDiagrams(await readStoredMaster($("job-defunct").files[0], role, "auburn", "defunct"), $("job-diagrams").files[0], { role, depot: "auburn" });
   master.rosterJobReference = buildRosterJobReference(master);
   defunct.rosterJobReference = buildRosterJobReference(defunct);
   return { master, defunct };
@@ -89,4 +89,4 @@ $("comparison-form").addEventListener("input", () => {
 $("job-grade").addEventListener("change", () => { $("job-custom-rate").hidden = Boolean($("job-grade").value); });
 for (const id of ["job-search", "job-day", "job-sort"]) $(id).addEventListener(id === "job-search" ? "input" : "change", render);
 changeRole();
-$("job-status").textContent = "Upload your current and defunct masters to compare jobs. Files are read locally and are not saved or uploaded.";
+$("job-status").textContent = "Stored masters are used when available. Upload files to override them.";

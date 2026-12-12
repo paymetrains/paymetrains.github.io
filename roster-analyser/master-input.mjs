@@ -82,3 +82,25 @@ export async function withLocalDiagrams(master, file, options) {
   master.diagramCoverage = { status: "local-upload", diagramTimes: Object.keys(master.diagramData).length };
   return master;
 }
+
+export async function readStoredMaster(file, role, depot, roster = "current") {
+  if (file) return readMaster(file, role, depot);
+  const catalogueResponse = await fetch(new URL("./data/masters/index.json", import.meta.url), {cache:"no-cache"});
+  if (!catalogueResponse.ok) throw new Error("Master catalogue unavailable. Upload a master roster.");
+  const catalogue = await catalogueResponse.json();
+  const entry = catalogue.referenceMasters?.find(item => item.depot === depot && item.role === role && (item.roster || "current") === roster);
+  if (!entry) throw new Error(`No stored ${roster} master for this depot and role. Upload a master roster.`);
+  const base = new URL("./data/masters/", import.meta.url);
+  const url = new URL(entry.path, base);
+  if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || !url.pathname.endsWith(".json")) throw new Error("Invalid stored master path.");
+  const response = await fetch(url, {cache:"no-cache"});
+  if (!response.ok) throw new Error("Stored master unavailable. Upload a master roster.");
+  const value = await response.json();
+  if (value.depot !== depot || value.role !== role || value.roster !== roster) throw new Error("Stored master does not match the selected depot, role or roster.");
+  const master = hydrateReferenceMaster(toReferenceMaster(value));
+  master.fileName = `${depot}-${role}-${roster}.json`;
+  master.diagramCoverage = { status: roster === "defunct" ? "times-only" : "included",
+    diagramTimes:Object.keys(master.diagramData).length,
+    kilometreEntries:value.shifts.filter(shift=>shift.days && shift.kilometres !== null).length };
+  return master;
+}

@@ -1,3 +1,4 @@
+import { toReferenceMaster } from "./roster-format.mjs";
 import { readMaster } from "./master-input.mjs";
 import { payslipMarkup } from "./payslip-view.mjs";
 import { defaultNormalReference, normalEditedJobReference, diagramOpportunities } from "./normal-comparison.mjs";
@@ -156,7 +157,7 @@ function masterDescription() {
 }
 function bundledReference() {
   return state.catalogue.referenceMasters?.find(
-    (entry) => entry.depot === depotId() && entry.role === $("role").value,
+    (entry) => entry.depot === depotId() && entry.role === $("role").value && (entry.roster || "current") === "current",
   );
 }
 function datedMaster() {
@@ -321,7 +322,7 @@ async function loadMaster() {
       "The supplied master could not be loaded. Upload a temporary master or enter manually.",
     );
   const value = await response.json();
-  const master = dated ? hydrateMaster(value) : hydrateReferenceMaster(value);
+  const master = dated ? hydrateMaster(value) : hydrateReferenceMaster(value.schemaVersion === 2 ? toReferenceMaster(value) : value);
   if (
     master.depot !== entry.depot ||
     master.role !== entry.role ||

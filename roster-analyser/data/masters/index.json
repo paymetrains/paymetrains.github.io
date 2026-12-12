@@ -55,5 +55,318 @@
     }
   ],
   "masters": [],
-  "referenceMasters": []
+  "referenceMasters": [
+    {
+      "depot": "auburn",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/auburn-driver-current.json"
+    },
+    {
+      "depot": "auburn",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/auburn-driver-defunct.json"
+    },
+    {
+      "depot": "auburn",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/auburn-guard-current.json"
+    },
+    {
+      "depot": "auburn",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/auburn-guard-defunct.json"
+    },
+    {
+      "depot": "blacktown",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/blacktown-driver-current.json"
+    },
+    {
+      "depot": "blacktown",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/blacktown-driver-defunct.json"
+    },
+    {
+      "depot": "blacktown",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/blacktown-guard-current.json"
+    },
+    {
+      "depot": "blacktown",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/blacktown-guard-defunct.json"
+    },
+    {
+      "depot": "campbelltown",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/campbelltown-driver-current.json"
+    },
+    {
+      "depot": "campbelltown",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/campbelltown-driver-defunct.json"
+    },
+    {
+      "depot": "campbelltown",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/campbelltown-guard-current.json"
+    },
+    {
+      "depot": "campbelltown",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/campbelltown-guard-defunct.json"
+    },
+    {
+      "depot": "central",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/central-driver-current.json"
+    },
+    {
+      "depot": "central",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/central-driver-defunct.json"
+    },
+    {
+      "depot": "central",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/central-guard-current.json"
+    },
+    {
+      "depot": "central",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/central-guard-defunct.json"
+    },
+    {
+      "depot": "cronulla",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/cronulla-driver-current.json"
+    },
+    {
+      "depot": "cronulla",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/cronulla-driver-defunct.json"
+    },
+    {
+      "depot": "cronulla",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/cronulla-guard-current.json"
+    },
+    {
+      "depot": "cronulla",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/cronulla-guard-defunct.json"
+    },
+    {
+      "depot": "flemington",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/flemington-driver-current.json"
+    },
+    {
+      "depot": "flemington",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/flemington-driver-defunct.json"
+    },
+    {
+      "depot": "flemington",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/flemington-guard-current.json"
+    },
+    {
+      "depot": "flemington",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/flemington-guard-defunct.json"
+    },
+    {
+      "depot": "hornsby",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/hornsby-driver-current.json"
+    },
+    {
+      "depot": "hornsby",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/hornsby-driver-defunct.json"
+    },
+    {
+      "depot": "hornsby",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/hornsby-guard-current.json"
+    },
+    {
+      "depot": "hornsby",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/hornsby-guard-defunct.json"
+    },
+    {
+      "depot": "leppington",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/leppington-driver-current.json"
+    },
+    {
+      "depot": "leppington",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/leppington-driver-defunct.json"
+    },
+    {
+      "depot": "leppington",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/leppington-guard-current.json"
+    },
+    {
+      "depot": "leppington",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/leppington-guard-defunct.json"
+    },
+    {
+      "depot": "mortdale",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/mortdale-driver-current.json"
+    },
+    {
+      "depot": "mortdale",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/mortdale-driver-defunct.json"
+    },
+    {
+      "depot": "mortdale",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/mortdale-guard-current.json"
+    },
+    {
+      "depot": "mortdale",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/mortdale-guard-defunct.json"
+    },
+    {
+      "depot": "north-sydney",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/north-sydney-driver-current.json"
+    },
+    {
+      "depot": "north-sydney",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/north-sydney-driver-defunct.json"
+    },
+    {
+      "depot": "north-sydney",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/north-sydney-guard-current.json"
+    },
+    {
+      "depot": "north-sydney",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/north-sydney-guard-defunct.json"
+    },
+    {
+      "depot": "penrith",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/penrith-driver-current.json"
+    },
+    {
+      "depot": "penrith",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/penrith-driver-defunct.json"
+    },
+    {
+      "depot": "penrith",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/penrith-guard-current.json"
+    },
+    {
+      "depot": "penrith",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/penrith-guard-defunct.json"
+    },
+    {
+      "depot": "richmond",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/richmond-driver-current.json"
+    },
+    {
+      "depot": "richmond",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/richmond-driver-defunct.json"
+    },
+    {
+      "depot": "richmond",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/richmond-guard-current.json"
+    },
+    {
+      "depot": "richmond",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/richmond-guard-defunct.json"
+    },
+    {
+      "depot": "waterfall",
+      "role": "driver",
+      "roster": "current",
+      "path": "rosters/waterfall-driver-current.json"
+    },
+    {
+      "depot": "waterfall",
+      "role": "driver",
+      "roster": "defunct",
+      "path": "rosters/waterfall-driver-defunct.json"
+    },
+    {
+      "depot": "waterfall",
+      "role": "guard",
+      "roster": "current",
+      "path": "rosters/waterfall-guard-current.json"
+    },
+    {
+      "depot": "waterfall",
+      "role": "guard",
+      "roster": "defunct",
+      "path": "rosters/waterfall-guard-defunct.json"
+    }
+  ]
 }
