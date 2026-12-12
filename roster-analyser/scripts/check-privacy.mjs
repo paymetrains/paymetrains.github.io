@@ -13,9 +13,14 @@ const protectedTokens = new Set([
 ]);
 const root = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const git = args => execFileSync("git", args, { cwd: root, maxBuffer: 64 * 1024 * 1024 });
-const sensitive = text => (text.toLowerCase().match(/[a-z0-9]+(?:[._@+-][a-z0-9]+)*/g) || [])
+// A third-party vendor licence contains an unrelated author with the same given name.
+const vendorGivenNameHash = "c7c084318b6f1bece6f74ffce1ea53596070345272dee8040037497c7d4cbffe";
+const sensitive = (text, vendor = false) => (text.toLowerCase().match(/[a-z0-9]+(?:[._@+-][a-z0-9]+)*/g) || [])
   .flatMap(token => [token, ...token.split(/[._@+-]+/)])
-  .some(token => protectedTokens.has(createHash("sha256").update(token).digest("hex")));
+  .some(token => {
+    const hash = createHash("sha256").update(token).digest("hex");
+    return protectedTokens.has(hash) && !(vendor && hash === vendorGivenNameHash);
+  });
 const privatePath = /(^|\/)(?:\.codex-attachments|ocr-work|converted-rosters|tmp|outputs?|\.playwright-cli)(?:\/|$)/i;
 const privateDocument = /\.(?:pdf|tiff?|jpe?g|png)$/i;
 const staged = process.argv.includes("--staged");
@@ -24,7 +29,7 @@ const paths = git(staged ? ["diff", "--cached", "--name-only", "--diff-filter=AC
 let failed = false;
 for (const path of paths) {
   const content = git(["show", `:${path}`]);
-  if (privatePath.test(path) || privateDocument.test(path) || sensitive(path) || sensitive(content.toString("utf8"))) {
+  if (privatePath.test(path) || privateDocument.test(path) || sensitive(path) || sensitive(content.toString("utf8"), path.startsWith("roster-analyser/vendor/"))) {
     // Do not echo the identifier or potentially identifying filename into public CI logs.
     console.error("Privacy check blocked a private identifier, input document or generated file. Review the staged files locally.");
     failed = true;
