@@ -1,15 +1,27 @@
 import assert from "node:assert/strict";
-import { convertRoster, toReferenceMaster, rosterReader } from "../roster-format.mjs";
+import { toReferenceMaster, rosterReader } from "../roster-format.mjs";
 import { hydrateReferenceMaster } from "../master-store.mjs";
 import { matchingDiagram, matchingKilometres } from "../scenario-model.mjs";
 import { readMaster } from "../master-input.mjs";
 import { editedJobReference } from "../roster-core.mjs";
-const days = Array.from({length:14}, (_,i)=>i===0 ? {job:"OFF",start:null,finish:null} : {job:"1",start:"06:00",finish:"14:00"});
-const original = {schemaVersion:1,depot:"example",role:"driver",masterRoster:{1:days},diagramData:{
-  1:{dayPattern:"Mon-Sat",signOn:"06:00",offDuty:"14:00",rosteredHrs:8,rosteredKm:0,kmByDay:{Mon:10},sourceFlag:"ignored-tag"},
-},kilometreData:{1:{rosteredKm:10,kilometresStatus:"known"}},provenance:{source:"private-reference"}};
-const data = convertRoster(original);
-assert.deepEqual(toReferenceMaster(data).masterRoster, original.masterRoster);
+const shift = (id, jobNumber, startTime, finishTime, kilometres, days) => ({
+  id, jobNumber, startTime, finishTime,
+  finishDayOffset: startTime === null ? null : Number(finishTime <= startTime), kilometres,
+  ...(days ? {days} : {}),
+});
+const data = {
+  schemaVersion:2,depot:"example",role:"driver",roster:"current",
+  shifts:[
+    shift("1-mon","1","06:00","14:00",10,[1]),
+    shift("1-other","1","06:00","14:00",0,[2,3,4,5,6]),
+    shift("1-sun","1","06:00","14:00",10),
+    shift("1-distance","1",null,null,10),
+  ],
+  lines:[{lineNumber:1,days:Array.from({length:14},(_,dayIndex)=>dayIndex===0
+    ? {dayIndex,status:"off"}
+    : {dayIndex,shiftId:dayIndex%7===1 ? "1-mon" : dayIndex%7===0 ? "1-sun" : "1-other"})}],
+};
+assert.deepEqual(toReferenceMaster(data).masterRoster[1][1],{job:"1",start:"06:00",finish:"14:00"});
 assert.equal(rosterReader(data).day(1,0).status,"off");
 assert.equal(rosterReader(data).day(1,1).shift.kilometres,10);
 assert.equal(rosterReader(data).day(1,2).shift.kilometres,0);
@@ -24,15 +36,19 @@ const local = await readMaster({name:"example.json",size:100,text:async()=>JSON.
 assert.equal(local.lines.size,1);
 assert.equal(local.source,"local-upload");
 await assert.rejects(()=>readMaster({name:"example.json",text:async()=>JSON.stringify(data)},"guard"),/different depot or role/);
-const varied = structuredClone(original);
-varied.diagramData = {};
-varied.masterRoster[1][1] = {job:"7",start:"03:03",finish:"10:33"};
-varied.masterRoster[1][2] = {job:"7",start:"03:07",finish:"10:37"};
-varied.masterRoster[1][3] = {job:"SBY",start:"22:00",finish:"06:00"};
-varied.masterRoster[1][4] = {job:"SBY",start:"05:00",finish:"13:00"};
-varied.lineAliases = {2:1};
-const converted = convertRoster(varied,{roster:"defunct"});
-const reader = rosterReader(converted);
+const varied = structuredClone(data);
+varied.roster = "defunct";
+varied.shifts.push(
+  shift("7-mon","7","03:03","10:33",null),
+  shift("7-tue","7","03:07","10:37",null),
+  shift("standby-night","SBY","22:00","06:00",0),
+  shift("standby-day","SBY","05:00","13:00",null),
+);
+["7-mon","7-tue","standby-night","standby-day"].forEach((shiftId,i)=>{
+  varied.lines[0].days[i+1] = {dayIndex:i+1,shiftId};
+});
+varied.lines.push({lineNumber:2,days:structuredClone(varied.lines[0].days)});
+const reader = rosterReader(varied);
 assert.notEqual(reader.day(1,1).shiftId,reader.day(1,2).shiftId);
 assert.equal(reader.day(1,3).shift.finishDayOffset,1);
 assert.equal(reader.day(1,4).shift.kilometres,null);
