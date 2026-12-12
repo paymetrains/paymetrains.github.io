@@ -29,7 +29,7 @@ const paths = git(staged ? ["diff", "--cached", "--name-only", "--diff-filter=AC
 let failed = false;
 for (const path of paths) {
   const content = git(["show", `:${path}`]);
-  if (privatePath.test(path) || /^(?:roster-analyser\/data\/scenarios\/|archive\/defunct-reference-before-import\/)/.test(path) || privateDocument.test(path) || sensitive(path) || sensitive(content.toString("utf8"), path.startsWith("roster-analyser/vendor/"))) {
+  if (privatePath.test(path) || /^(?:roster-analyser\/data\/(?:scenarios|masters\/bundled)\/|archive\/defunct-reference-before-import\/)/.test(path) || privateDocument.test(path) || sensitive(path) || sensitive(content.toString("utf8"), path.startsWith("roster-analyser/vendor/"))) {
     // Do not echo the identifier or potentially identifying filename into public CI logs.
     console.error("Privacy check blocked a private identifier, input document or generated file. Review the staged files locally.");
     failed = true;

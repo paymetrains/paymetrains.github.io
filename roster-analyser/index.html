@@ -49,6 +49,12 @@
           <label id="custom-rate-field" hidden>Hourly rate ($)<input
             id="pay-rate" type="number" inputmode="decimal" min="0.01"
             step="any" placeholder="Enter rate"></label>
+          <div id="master-upload">
+            <label class="upload">Master roster PDF<input id="master-file" type="file" accept="application/pdf,.pdf"></label>
+            <p id="master-info" class="hint">Upload a master for roster import or line prefilling. Manual entry works without one.</p>
+            <p class="hint">Read locally for this session. Never uploaded or saved by the site.</p>
+            <button id="clear-master" type="button" class="text-button" hidden>Clear master</button>
+          </div>
           <label>Line<select id="manual-line" aria-describedby="manual-line-info">
             <option value="">Select your line</option>
           </select></label>
@@ -94,42 +100,7 @@
             <label>Opening public holiday bank (hours)<input type="number" id="pay-holiday-balance" min="0" step="any" placeholder="Optional"></label>
             <label>Other confirmed gross pay ($)<input type="number" id="pay-other" step="0.01" placeholder="Optional"></label>
           </details>
-          <details class="shift-options" id="master-options">
-            <summary>Master roster options</summary>
-            <div class="master-status">
-              <strong>Master roster</strong>
-              <p id="master-info">Checking available masters…</p>
-              <button
-                id="change-master"
-                type="button"
-                class="text-button"
-                aria-expanded="false"
-              >
-                Upload a different master
-              </button>
-            </div>
-            <div id="master-upload" hidden>
-              <label class="upload"
-                >Master roster for this session<input
-                  id="master-file"
-                  type="file"
-                  accept="application/pdf,.pdf"
-                /><span class="hint"
-                  >Used for this session only. Never uploaded or saved.</span
-                ></label
-              ><button
-                id="clear-master"
-                type="button"
-                class="text-button"
-                hidden
-              >
-                Use supplied master instead
-              </button>
-              <p class="hint">
-                Make sure this master matches your depot, role, and fortnight.
-              </p>
-            </div>
-          </details>
+
           <button class="primary full" id="review-button" type="submit">
             Preview roster
           </button>

@@ -18,7 +18,7 @@ for (const [name, text] of contents) {
     : text;
   await writeFile(join(destination, name), output);
 }
-await cp(join(app, "data/masters"), join(destination, "data/masters"), { recursive: true });
+await cp(join(app, "data/masters/index.json"), join(destination, "data/masters/index.json"), { recursive: true });
 for (const name of ["vendor", "roster-analyser"]) await cp(join(app, name), join(destination, name), { recursive: true });
 // GitHub Actions consumes this output; the directory contains only runtime files.
 console.log(`directory=${destination}`);

@@ -32,7 +32,7 @@ Defunct master data and downloaded diagram catalogues are not distributed with t
 
 An optional local diagram JSON can supply time and kilometre references. The existing photo transcription format (`diagrams` with `days`, `signOn`, `signOff`, `duration` and optional `rosteredKm`) is supported, including printed finish times beyond 24:00. Normalised `diagramData` is also accepted. Unknown distances stay unknown. Independently transcribed local data do not need retyping or altered values.
 
-Open **http://127.0.0.1:4173/Defunct-master-scenario.html** to compare eligible crew lines using your uploaded defunct master. The ASY job comparison also requires a local defunct master and can use the optional local diagram JSON. Current masters retain their separate catalogue.
+Open **http://127.0.0.1:4173/Defunct-master-scenario.html** to compare eligible crew lines using your uploaded defunct master. The ASY job comparison also requires a local defunct master and can use the optional local diagram JSON. Current masters also require local uploads.
 
 Comparison settings includes an optional "Compare different current and defunct lines" toggle. When enabled, enter the current uploaded line and the defunct master line to calculate one pair. The selected defunct line supplies all defunct line/day time, kilometre and book-off references; current references and swap classification stay on the current line. Missing or ineligible current lines and missing defunct lines produce an explicit error. Other diagram and swap rules still apply. Results and exports identify the defunct line. With the toggle off, all active lines compare to their matching defunct line as before.
 
@@ -65,7 +65,7 @@ User-selected current PDFs, temporary master PDFs, and their parsed data stay in
 
 The catalogue lists dated owner-supplied masters and bundled masters separately. The app uses a temporary upload first, then a matching dated master, then the bundled master for the selected depot and role. Manual entry is also available.
 
-The 26 bundled reference files under `data/masters/bundled/` are local snapshots with a retrieval date. `masterRoster` contains each line's daily job assignments and `diagramData` contains job times, day patterns and rostered kilometres. The source does not specify the effective dates of these snapshots.
+No current or defunct master/diagram downloads are distributed. Users supply masters locally. Hourly classification presets are available, with manual rate entry supported. The catalogue retains depot labels only. Optional diagram JSON files are read locally; unknown kilometres require user input.
 
 Owner command, run from this directory:
 

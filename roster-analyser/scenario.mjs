@@ -1,7 +1,6 @@
 import { readMaster, withLocalDiagrams } from "./master-input.mjs";
 import { readPdf } from "./pdf-reader.mjs";
 import { parseRoster, toIsoDate, shiftDurationMinutes, hasActualRosterWork } from "./roster-core.mjs";
-import { hydrateMaster, hydrateReferenceMaster, selectMaster } from "./master-store.mjs";
 import { calculateScenarioLine, activeScenarioRows } from "./scenario-model.mjs";
 import { scenarioRules, scenarioRulesText } from "./scenario-rules.mjs";
 import { STATUS_LABELS, blankFortnight } from "./fortnight-model.mjs";
@@ -63,10 +62,11 @@ function updateSelection() {
   updateGrades(role);
   $("scenario-grade").value = role === "guard" ? "Guard Thereafter" : "Driver Thereafter";
   $("scenario-grade").dispatchEvent(new Event("change"));
-  $("scenario-master-info").textContent = "Upload your defunct master for this run. Files are read locally and are not saved or uploaded. Driver distances can be entered in the results.";
+  $("scenario-master-info").textContent = "Upload both current and defunct masters for this run. Files are read locally and are not saved or uploaded. Driver distances can be entered in the results.";
   $("scenario-existing").value = "";
   $("scenario-defunct").value = "";
   $("scenario-diagrams").value = "";
+  $("scenario-current-diagrams").value = "";
   previewReference();
 }
 
@@ -112,22 +112,7 @@ async function uploadedMaster(file) {
 async function loadMasters(current, depot, role) {
   const existingFile = $("scenario-existing").files[0];
   const defunctFile = $("scenario-defunct").files[0];
-  let master;
-  if (existingFile) master = await uploadedMaster(existingFile);
-  else {
-    const dated = selectMaster(catalogue.masters, depot, role, toIsoDate(current.dates[0]), toIsoDate(current.dates[13]));
-    const entry = dated || catalogue.referenceMasters.find(item => item.depot === depot && item.role === role);
-    if (!entry) throw new Error("Upload the existing master for this depot and role.");
-    const base = new URL("./data/masters/", import.meta.url);
-    const target = new URL(entry.path, base);
-    if (target.origin !== base.origin || !target.pathname.startsWith(base.pathname)) throw new Error("Invalid master catalogue path.");
-    const value = await json(target.href);
-    master = dated ? hydrateMaster(value) : hydrateReferenceMaster(value);
-  }
-  if (!master.diagramData) {
-    const diagrams = catalogue.referenceMasters.find(item => item.depot === depot && item.role === role);
-    if (diagrams) master.diagramData = (await json(`./data/masters/${diagrams.path}`)).diagramData;
-  }
+  const master = await withLocalDiagrams(await uploadedMaster(existingFile), $("scenario-current-diagrams").files[0], { role, depot });
   const defunct = await withLocalDiagrams(await uploadedMaster(defunctFile), $("scenario-diagrams").files[0], { role, depot });
   defunct.rosterJobReference = buildRosterJobReference(defunct);
   return { master, defunct };

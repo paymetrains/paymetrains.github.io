@@ -1,5 +1,4 @@
 import { readMaster, withLocalDiagrams } from "./master-input.mjs";
-import { hydrateReferenceMaster } from "./master-store.mjs";
 import { buildRosterJobReference } from "./roster-job-reference.mjs";
 import { compareAsyJobs } from "./job-comparison-model.mjs";
 
@@ -9,7 +8,6 @@ const money = value => value == null ? "Not calculated" : Number(value).toLocale
 const clock = value => value ? `${value.slice(0, 2)}:${value.slice(2)}` : "";
 const km = value => value == null ? "Unknown km" : `${value.toLocaleString("en-AU", { maximumFractionDigits: 3 })} km`;
 const updateGrades = window.PayEngine.bindRatePreset($("job-grade"), $("job-rate"));
-const references = {};
 let results = [];
 let resultRole;
 
@@ -32,19 +30,14 @@ function changeRole() {
   $("job-day").value = "all";
   $("job-sort").querySelector('option[value="km"]').disabled = role !== "driver";
   $("job-results").hidden = true;
+  $("job-current").value = "";
+  $("job-current-diagrams").value = "";
   $("job-defunct").value = "";
   $("job-diagrams").value = "";
 }
 
-async function json(path) {
-  const response = await fetch(path, { cache: "no-cache" });
-  if (!response.ok) throw new Error("Could not load the ASY references. Refresh and try again.");
-  return response.json();
-}
-
 async function load(role) {
-  if (!references[role]) references[role] = await json(`./data/masters/bundled/auburn-${role}.json`);
-  const master = hydrateReferenceMaster(references[role]);
+  const master = await withLocalDiagrams(await readMaster($("job-current").files[0], role), $("job-current-diagrams").files[0], { role, depot: "auburn" });
   const defunct = await withLocalDiagrams(await readMaster($("job-defunct").files[0], role), $("job-diagrams").files[0], { role, depot: "auburn" });
   master.rosterJobReference = buildRosterJobReference(master);
   defunct.rosterJobReference = buildRosterJobReference(defunct);
@@ -96,4 +89,4 @@ $("comparison-form").addEventListener("input", () => {
 $("job-grade").addEventListener("change", () => { $("job-custom-rate").hidden = Boolean($("job-grade").value); });
 for (const id of ["job-search", "job-day", "job-sort"]) $(id).addEventListener(id === "job-search" ? "input" : "change", render);
 changeRole();
-$("job-status").textContent = "Upload your defunct master to compare jobs. Files are read locally and are not saved or uploaded.";
+$("job-status").textContent = "Upload your current and defunct masters to compare jobs. Files are read locally and are not saved or uploaded.";

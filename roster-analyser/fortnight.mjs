@@ -850,13 +850,6 @@ $("current-file").onchange = () => {
     if (state.current) await startReview();
   });
 };
-$("change-master").onclick = () => {
-  $("master-upload").hidden = !$("master-upload").hidden;
-  $("change-master").setAttribute(
-    "aria-expanded",
-    String(!$("master-upload").hidden),
-  );
-};
 $("master-file").onchange = () =>
   task(async () => {
     state.override = null;

@@ -7,7 +7,7 @@ const TrainCrewRates = (() => {
     { from: "2027-07-01", early: 5.23, afternoon: 5.23, night: 6.16, special: 6.16, meal: 15.75, leaveCap: 186731 },
   ];
 
-  // Fixed hourly presets, verified 9 November 2026.
+  // Hourly classification rates in AUD.
   const hourlyRates = {
     "Driver 1 Year Trainee": 47.95921,
     "Driver 1 Year Competent": 48.9,
