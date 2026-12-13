@@ -31,4 +31,7 @@ assert.equal(combined.mismatches.length,1);
 assert.equal(combined.missing.length,1);
 assert.equal(combined.data.shifts.find(s=>s.id==="shift-2").kilometres,null);
 assert.equal(combined.data.shifts.find(s=>s.id==="shift-3").kilometres,null);
+const defunct = mergeMasterDiagrams({...master,roster:"defunct"},diagrams);
+assert.equal(defunct.data.roster,"defunct");
+assert.deepEqual(toReferenceMaster(defunct.data).masterRoster,toReferenceMaster(master).masterRoster);
 console.log("PASS PDF diagrams preserve day variants, duplicates, zero distances and midnight finishes; merging preserves line times and missing distances; conflicts and invalid fields fail");

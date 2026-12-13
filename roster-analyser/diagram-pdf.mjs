@@ -70,7 +70,7 @@ export async function extractDiagramPdf(file) {
 
 export function mergeMasterDiagrams(master, diagrams) {
   validateRoster(master);
-  if (master.role !== "driver" || master.roster !== "current") throw new Error("Choose a current driver master.");
+  if (master.role !== "driver") throw new Error("Choose a driver master.");
   const data = structuredClone(master);
   for (const shift of data.shifts) delete shift.days;
   const originals = new Map(data.shifts.map(shift=>[shift.id,shift]));

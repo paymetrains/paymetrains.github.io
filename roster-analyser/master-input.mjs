@@ -99,8 +99,9 @@ export async function readStoredMaster(file, role, depot, roster = "current") {
   if (value.depot !== depot || value.role !== role || value.roster !== roster) throw new Error("Stored master does not match the selected depot, role or roster.");
   const master = hydrateReferenceMaster(toReferenceMaster(value));
   master.fileName = `${depot}-${role}-${roster}.json`;
-  master.diagramCoverage = { status: roster === "defunct" ? "times-only" : "included",
+  const kilometreEntries = value.shifts.filter(shift=>shift.days && shift.kilometres !== null).length;
+  master.diagramCoverage = { status: kilometreEntries ? "included" : "times-only",
     diagramTimes:Object.keys(master.diagramData).length,
-    kilometreEntries:value.shifts.filter(shift=>shift.days && shift.kilometres !== null).length };
+    kilometreEntries };
   return master;
 }
