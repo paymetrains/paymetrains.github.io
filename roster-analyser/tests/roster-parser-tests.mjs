@@ -5,6 +5,19 @@ import { activeScenarioRows } from "../scenario-model.mjs";
 import { hydrateReferenceMaster } from "../master-store.mjs";
 import { importLine } from "../fortnight-model.mjs";
 
+for (const [entry, job] of [
+  ["64km 6 ATP", "6"], ["0km SBY", "SBY"], ["0 KM FREE LANCE", "FREELANCE"],
+  ["64km", ""], ["23", "23"], ["23A", "23A"],
+]) {
+  const cell = parseCell(`01:46 - 08:46 ${entry}`, 0);
+  assert.equal(cell.jobNumber, job, entry);
+}
+const mileageShift = parseCell("01:46 - 08:46 L 07:00W 212km 23A(i) (WS 20)", 0);
+assert.equal(mileageShift.jobNumber, "23A");
+assert.equal(mileageShift.mileageOver209Candidate, true);
+assert.deepEqual(mileageShift.swapLines, ["20"]);
+assert.equal(mileageShift.duration, "0700");
+
 // The real PER1 export has a 49.92-point column gap. The old 48-point
 // fallback split times across dates after missing single-digit headings.
 function rosterPage(start, format) {

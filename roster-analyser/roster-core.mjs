@@ -240,7 +240,10 @@ function parseCell(text, dayIndex) {
   const compact = normalizeCellText(text);
   const timeRange = compact.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
   const afterTimes = timeRange ? compact.slice(timeRange.index + timeRange[0].length).trim() : "";
-  const duty = afterTimes.replace(/^L(?:\s+|$)/i, "").replace(/^\d{1,2}:\d{2}W\s*/i, "");
+  const duty = afterTimes
+    .replace(/^L(?:\s+|$)/i, "")
+    .replace(/^\d{1,2}:\d{2}W\s*/i, "")
+    .replace(/^\d+(?:\.\d+)?\s*km(?:\s+|$)/i, "");
   const freelance = Boolean(timeRange && /^FREE\s*LANCE\b/i.test(duty));
   const jobMatch = timeRange
     ? duty.match(/^(\d+[A-Z]*|[A-Z]+[A-Z0-9]*\d[A-Z0-9]*|SBY|RR)(?:\(i\))?(?=\s|$|\()/i)
