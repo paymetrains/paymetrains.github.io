@@ -42,6 +42,17 @@ function rosterPage(start, format) {
   return { dates, page: { pageNumber: 1, width: 841.92, height: 595.32, items } };
 }
 
+{
+  const { page, dates } = rosterPage("2026-12-13", date => `${date.getDate()}/12/2026`);
+  for (let index = 0; index < 11; index++) {
+    const x = 115 + index * 49.92;
+    page.items.push({ str: "31/5/2023", x, y: 450 }, { str: "7/12/2026", x, y: 444 });
+  }
+  const roster = parseRoster({ pages: [page] }, "fortnight");
+  assert.deepEqual(roster.dates.map(toIsoDate), dates.map(toIsoDate));
+  assert.equal(roster.rows[0].cells[0].jobNumber, "5001");
+}
+
 const master = hydrateReferenceMaster({ schemaVersion: 1, depot: "auburn", role: "driver", diagramData: {},
   masterRoster: { 1: Array.from({ length: 14 }, () => ({ job: "5010", start: "01:35", finish: "09:57" })) } });
 const OPS = { transform: 1, constructPath: 2, fill: 3 };

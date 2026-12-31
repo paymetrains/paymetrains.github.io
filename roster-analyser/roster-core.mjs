@@ -136,14 +136,13 @@ function findDateRow(items) {
     throw new Error("Could not find roster date row in one PDF page.");
   }
 
-  const groups = groupByY(candidates, 8);
-  const best = groups
-    .sort((a, b) => b.items.length - a.items.length || b.y - a.y)[0]
-    .items.sort((a, b) => a.x - b.x);
+  const groups = groupByY(candidates, 8).sort((a, b) => b.y - a.y);
+  // Repeated dates in shift notes can outnumber the dates in the header.
+  const header = groups.find(group => group.items.length >= 14);
+  if (header) return header.items.sort((a, b) => a.x - b.x).slice(0, 14);
 
-  if (best.length >= 14) {
-    return best.slice(0, 14);
-  }
+  const best = groups.sort((a, b) => b.items.length - a.items.length)[0]
+    .items.sort((a, b) => a.x - b.x);
 
   const pageDate = best[best.length - 1]?.str;
   if (!pageDate) {
